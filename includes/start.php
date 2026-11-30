@@ -32,12 +32,13 @@ require_once __DIR__ . '/dev/load.php';
 require_once __DIR__ . '/design/a11y/load.php';
 // Lane L11 P11: the website-kit library, its importer and the translated section patterns.
 require_once __DIR__ . '/cloud/load.php';
-// Lane PLUGIN-MCP: the abilities (WordPress Abilities API) and this site's own MCP server, through
-// the shared MCP kit (wp/packages/zinn-mcp-kit) and the bundled WordPress MCP adapter.
-require_once __DIR__ . '/mcp-kit/load.php';
+// dotorg-omit:begin
+// The abilities (WordPress Abilities API) and this site's own MCP server are Pro only (wp.org
+// review 2026-11-30, owner ruling): Pro::boot() loads the MCP kit. The free plugin registers no
+// ability and serves no MCP; its in-builder AI calls its own functions directly.
+// dotorg-omit:end
 
 \ZinnDigital\PBS\Plugin::boot();
-\ZinnDigital\PBS\Mcp\Abilities::boot();
 
 /*
  * The shared AI core (wp/packages/zinn-ai-core, rendered into ai-core/ by wp/bin/build-ai-core.php).

@@ -37,7 +37,7 @@ function library() {
 /**
  * Resolves when the element comes within a screen of the viewport (at once without
  * IntersectionObserver). Highlighting is the costly part of this block, and a page that is all
- * code (a developer reference) paid for every block at load: the docs site's /mcp/ page spent one
+ * code (a developer reference) paid for every block at load: one docs page spent one
  * 421 ms task highlighting eleven blocks, and its mobile Lighthouse score was 89 (W5, 2026-10-04).
  *
  * @param {Element} el The block.

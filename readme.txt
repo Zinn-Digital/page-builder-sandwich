@@ -3,51 +3,46 @@ Contributors: zinndigital
 Plugin URI: https://zinndigital.com/wordpress-plugins/page-builder-sandwich
 Author: Neil Lock — CEO, Zinn Digital® Ltd
 Author URI: https://zinndigital.com
-Tags: page builder, blocks, footprint, clean html
+Tags: page builder, website builder, blocks, landing page, ai
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 6.37.21
+Stable tag: 6.37.22
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Build pages from 47 blocks, section by section, in the block editor or Sandwich Studio, with clean front-end HTML and no builder wrappers.
+Visual page builder for the block editor, with 44 free blocks, website kits, AI writing on your own key and clean, fast HTML.
 
 == Description ==
 
-= What it does =
+Page Builder Sandwich is a visual page builder for the WordPress block editor: build pages section by section from 44 blocks and ready-made website kits, with clean HTML and no builder wrappers. Work in the block editor or in Sandwich Studio, its full-screen editor; each page loads only the styles it uses.
+
+= Free features =
 
 * **44 free blocks:** layout, content (accordion, tabs, steps, modal), marketing (call to action, testimonial, a Form block for Contact Form 7, WPForms or Fluent Forms), media (map, booking calendar, QR code) and site blocks, including a navigation menu with an adjustable mobile menu.
-* **Pro navigation:** mega menus, menu icons and badges, and a header that sticks, shrinks or hides on scroll.
-* **Sandwich Studio**, a full-screen editor with a command palette and an accessibility checker.
+* **Sandwich Studio:** a full-screen editor with a command palette and an accessibility checker.
+* **Website kits and section patterns** to start a page or a whole site.
 * **Site design:** global styles synced with `theme.json`.
 * **Footprint-free front end:** short neutral class names (`zd` by default), no generator tags, only the styles each page uses.
+* **AI writing with your own key:** write and rewrite text, a section from a sentence, SEO titles and descriptions, and image alt text, with OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek, OpenRouter or a model you run yourself (Settings → AI providers).
+* **SEO plugins see the real page:** Yoast SEO, Rank Math, SEOPress and All in One SEO analyse the page as visitors see it.
+* **Import and export** of templates, patterns, site design and settings (also `wp pbsw export` / `wp pbsw import`).
 * **Older pages** convert to blocks in the background, with a backup and undo per page.
-* **Templates & kits:** website kits, section patterns and a Pro cloud library.
 
-= Workflow and agency tools =
+Every free feature works without an account or a licence.
 
-* **Free:** import and export of templates, patterns, site design and settings (also `wp pbsw export` / `wp pbsw import`).
-* **Pro:** roles and client mode, a maintenance page, and find and replace across all pages with undo.
+= Page Builder Sandwich Pro =
+
+Pro is a separate plugin, sold at https://pagebuildersandwich.com/pricing/. It adds:
+
+* **AI-ready: connect Claude, ChatGPT, Cursor and other AI apps (Pro)**, so the AI app you already use can build and edit pages, sections and blocks on your site.
+* **An AI assistant** that edits the page with real blocks (one click undoes it), a website from a description, designs from a screenshot or link, images, a CSS helper and accessibility fixes.
+* **Pro blocks and navigation:** mega menus, menu icons and badges, and a header that sticks, shrinks or hides on scroll.
+* **Cloud library, roles and client mode,** a maintenance page, and find and replace across all pages with undo.
+* **Performance and SEO:** a performance score with one-click image fixes, schema markup without duplicates, and site health and clean-up.
 * **Agency:** white label, client review and templates shared across a multisite network.
 
-= AI inside the builder =
-
-On your own AI provider account, set under Settings → AI providers.
-
-* **Free:** write and rewrite text, a section from a sentence, SEO titles and descriptions, and image alt text.
-* **Pro:** an assistant that edits the page with real blocks (one click undoes it), a website from a description, designs from a screenshot or link, images, a CSS helper and accessibility fixes.
-
-= SEO and performance =
-
-* **Free:** Yoast SEO, Rank Math, SEOPress and All in One SEO analyse the page as visitors see it.
-* **Pro:** a performance score with one-click image fixes, schema markup without duplicates, and site health and clean-up.
-
 == External services ==
-
-= AI apps you connect (MCP sign-in) =
-
-Only when an AI app such as Claude or ChatGPT starts connecting to the site's MCP server does the site fetch that app's public OAuth client metadata from the address the app gives, for example `https://claude.ai/oauth/mcp-oauth-client-metadata` or `https://chatgpt.com/oauth/client.json`. No site content is sent. Anthropic's and OpenAI's terms and privacy policies are listed under AI features below.
 
 = Zinn Digital® kit and cloud library =
 
@@ -67,7 +62,7 @@ Google Fonts are hosted on your own site. Only when an administrator adds a font
 * Terms: https://developers.google.com/terms
 * Privacy policy: https://policies.google.com/privacy
 
-Background videos from YouTube or Vimeo, set on a section in Page Builder Sandwich 5.x and still shown. Only once a visitor scrolls to such a background, without asking for reduced motion, does the browser load the player from `https://www.youtube-nocookie.com` or `https://player.vimeo.com` ("do not track" on); until then the page shows a local poster. The player receives what any embed does (IP address, browser details, video ID); nothing else is sent.
+Background videos from YouTube or Vimeo, set on a section in Page Builder Sandwich 5.x. The section shows a poster stored on your site and a "Play background video" button; nothing is loaded from YouTube or Vimeo until a visitor presses it. Then their browser loads the player from `https://www.youtube-nocookie.com` or `https://player.vimeo.com` ("do not track" on), which receives what any embed does (IP address, browser details, video ID); nothing else is sent.
 
 * YouTube terms: https://www.youtube.com/t/terms
 * YouTube (Google) privacy policy: https://policies.google.com/privacy
@@ -80,7 +75,7 @@ Map block. The map comes from OpenStreetMap (no key or account). The page shows 
 * Terms: https://osmfoundation.org/wiki/Terms_of_Use
 * Privacy policy: https://osmfoundation.org/wiki/Privacy_Policy
 
-Maps saved with Page Builder Sandwich 5.x (new maps use OpenStreetMap) show with Google's keyless map embed: when a visitor scrolls near one, their browser loads `https://maps.google.com/maps` with the map's saved location, zoom and the page language, sending what any embedded map does (IP address, browser details and the address of the page). Pages without such a map never contact Google.
+Maps saved with Page Builder Sandwich 5.x (new maps use OpenStreetMap) use Google's keyless map embed. The page shows a notice and a "Show map" button; only when a visitor presses it does their browser load `https://maps.google.com/maps` with the map's saved location, zoom and the page language, sending what any embedded map does (IP address, browser details and the address of the page). Pages without such a map never contact Google.
 
 * Service: https://www.google.com/maps
 * Terms: https://policies.google.com/terms
@@ -132,6 +127,10 @@ The plugin's Get help screen can send a support request to Zinn Digital®, the p
 
 These services are used only by the Pro edition. Its code is not part of the free plugin from WordPress.org, so the free plugin never contacts them.
 
+= AI apps you connect (Pro) =
+
+Only when an AI app such as Claude or ChatGPT starts connecting to the site does the site fetch that app's public OAuth client metadata from the address the app gives (Claude and ChatGPT each publish one, for example `https://chatgpt.com/oauth/client.json`). No site content is sent. Anthropic's and OpenAI's terms and privacy policies are listed under the AI features above.
+
 = Zinn Digital® hosting-customer discount (only on sites Zinn Digital® hosts) =
 
 On a site hosted by Zinn Digital®, administrators see a card offering a personal Pro discount code. Only when an administrator presses its button does the site send one request to `https://api.zinndigital.com/v1/wp/pro-discount/<site id>`, with the plugin's slug, the word `issue` and the administrator's language, signed with the site's own key. It reuses only the host and site id of the address the platform writes into wp-config.php (ending `/v1/wp/plugin-update/<site id>`) and sends nothing there. No other site shows the card. The answer is the code and a Freemius checkout link, which the browser then opens. Terms: https://zinndigital.com/legal/terms · Privacy policy: https://zinndigital.com/legal/privacy
@@ -179,11 +178,19 @@ Designs from a screenshot or a website address: a screenshot is sent to your AI 
 
 == Installation ==
 
-1. Upload the `page-builder-sandwich-by-zinn-digital` folder to the plugins folder, or install the zip from Plugins → Add New → Upload Plugin.
-2. Activate the plugin.
-3. Open **Page Builder Sandwich** in the admin menu to set the class prefix.
+1. In wp-admin go to Plugins → Add New, search for "Page Builder Sandwich", then Install and Activate. Or upload the `page-builder-sandwich-by-zinn-digital` folder to the plugins folder.
+2. Open **Page Builder Sandwich** in the admin menu to set the class prefix.
+3. Edit any page and add a section, or start from a website kit under Templates & kits.
 
 == Frequently Asked Questions ==
+
+= Is it free? =
+
+Yes. Every feature listed under Free features works without an account or a licence. Page Builder Sandwich Pro is a separate paid plugin for the extra features listed above.
+
+= Does the free plugin use AI? =
+
+Yes, inside the builder, with your own AI provider key: writing, a section from a sentence, SEO titles and descriptions, and alt text. Connecting an AI app such as Claude, ChatGPT or Cursor to your site is part of Pro.
 
 = Why is the class prefix `zd`? =
 
@@ -192,10 +199,6 @@ It is short and says nothing about which plugin produced the markup. You can cha
 = Where do the front-end styles come from? =
 
 From a copy in your uploads folder, written when the plugin is activated, updated, or its prefix is changed.
-
-= Can an AI assistant build pages with it? =
-
-Yes. The plugin adds WordPress abilities and its own MCP server at `/wp-json/pbsw/v1/mcp` (WordPress 6.9 or later): pages, sections, every block, block-level edits, kits and site design, with the same permission checks as the screens. Pro adds bulk page building and AI page writing with your own AI key. Create an application password under Users, Profile, then see Settings, AI agents (MCP). REST: `/wp-json/wp-abilities/v1/abilities`.
 
 = Can I use an AI model on localhost or my own network? =
 
@@ -214,6 +217,11 @@ The admin and editor scripts are built from the readable sources in `src/` with 
 The same source and build tools are public at https://github.com/Zinn-Digital/page-builder-sandwich
 
 == Changelog ==
+
+= 6.37.22 =
+* Legacy maps and background videos load only when a visitor clicks "Show map" or "Play background video".
+* Legacy custom CSS is read-only and sanitised.
+* The AI app connection moved to Pro; the in-builder AI with your own key stays free.
 
 = 6.37.21 =
 * Dependency security update (Renovate).
@@ -240,7 +248,7 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 * WordPress.org review fixes and a shared admin kit update (diagnostics and promotions panels).
 
 = 6.37.13 =
-* WordPress.org review fixes: page styles and unfiltered HTML are only saved for users allowed to post them, old pages are converted in the background as the user who asked and wait for an administrator when they need one, stored AI keys are sealed with a random key for each site, the WordPress.org version no longer carries the MCP sign-in or any Pro code, and the Tajik and Somali translations are corrected.
+* WordPress.org review fixes: page styles and unfiltered HTML are only saved for users allowed to post them, old pages are converted in the background as the user who asked and wait for an administrator when they need one, stored AI keys are sealed with a random key for each site, the WordPress.org version no longer carries the AI connector sign-in or any Pro code, and the Tajik and Somali translations are corrected.
 
 = 6.37.12 =
 * WP-CLI commands now use the plugin's four-letter prefix: `wp pbsw export`, `wp pbsw import`, `wp pbsw migrate` (Pro: `wp pbsw replace`, `wp pbsw importers`).

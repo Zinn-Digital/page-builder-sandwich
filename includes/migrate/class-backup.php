@@ -102,7 +102,11 @@ final class Backup {
 		foreach ( Legacy::LEGACY_META as $key ) {
 			$value = $backup[ $key ] ?? null;
 			if ( is_string( $value ) ) {
-				update_post_meta( $post_id, $key, wp_slash( $value ) );
+				// The style keys are read-only (Assets\Legacy::register_meta): conversion never changes them,
+				// so a restore that finds the same value writes nothing rather than storing an empty string.
+				if ( self::meta_or_null( $post_id, $key ) !== $value ) {
+					update_post_meta( $post_id, $key, wp_slash( $value ) );
+				}
 			} else {
 				delete_post_meta( $post_id, $key );
 			}

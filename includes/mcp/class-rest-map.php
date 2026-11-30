@@ -86,7 +86,7 @@ final class Rest_Map {
 				'name'        => 'pbsw/get-breakpoints',
 				'label'       => __( 'Read the responsive breakpoints', 'page-builder-sandwich' ),
 				'description' => __( 'Returns the tablet and mobile breakpoint widths the responsive controls use.', 'page-builder-sandwich' ),
-				'edition'     => 'free',
+				'edition'     => 'pro',
 				'capability'  => 'edit_theme_options (the REST route\'s own check)',
 			),
 			array(
@@ -95,7 +95,7 @@ final class Rest_Map {
 				'name'        => 'pbsw/update-breakpoints',
 				'label'       => __( 'Change the responsive breakpoints', 'page-builder-sandwich' ),
 				'description' => __( 'Changes the breakpoint widths in pixels.', 'page-builder-sandwich' ),
-				'edition'     => 'free',
+				'edition'     => 'pro',
 				'capability'  => 'edit_theme_options (the REST route\'s own check)',
 			),
 			array(
@@ -104,7 +104,7 @@ final class Rest_Map {
 				'name'        => 'pbsw/get-design-globals',
 				'label'       => __( 'Read the site design', 'page-builder-sandwich' ),
 				'description' => __( 'Returns the site-wide colours and fonts (heading and body) every block uses, as the Site design screen shows them.', 'page-builder-sandwich' ),
-				'edition'     => 'free',
+				'edition'     => 'pro',
 				'capability'  => 'edit_theme_options (the REST route\'s own check)',
 			),
 			array(
@@ -113,7 +113,7 @@ final class Rest_Map {
 				'name'        => 'pbsw/update-design-globals',
 				'label'       => __( 'Change the site design', 'page-builder-sandwich' ),
 				'description' => __( 'Changes the site-wide colours (colors), fonts (fonts, headingFont, bodyFont). Every page picks the change up; the theme\'s theme.json is kept in sync.', 'page-builder-sandwich' ),
-				'edition'     => 'free',
+				'edition'     => 'pro',
 				'capability'  => 'edit_theme_options (the REST route\'s own check)',
 			),
 			array(
@@ -127,7 +127,7 @@ final class Rest_Map {
 				'name'        => 'pbsw/remove-local-font',
 				'label'       => __( 'Remove a self-hosted font', 'page-builder-sandwich' ),
 				'description' => __( 'Deletes a self-hosted font family\'s files.', 'page-builder-sandwich' ),
-				'edition'     => 'free',
+				'edition'     => 'pro',
 				'capability'  => 'manage_options (the REST route\'s own check)',
 			),
 			array(
@@ -136,7 +136,7 @@ final class Rest_Map {
 				'name'        => 'pbsw/list-local-fonts',
 				'label'       => __( 'List self-hosted fonts', 'page-builder-sandwich' ),
 				'description' => __( 'Lists the Google fonts this site hosts itself (downloaded once, served from the site, no request to Google).', 'page-builder-sandwich' ),
-				'edition'     => 'free',
+				'edition'     => 'pro',
 				'capability'  => 'manage_options (the REST route\'s own check)',
 			),
 			array(
@@ -145,7 +145,7 @@ final class Rest_Map {
 				'name'        => 'pbsw/add-local-font',
 				'label'       => __( 'Self-host a font', 'page-builder-sandwich' ),
 				'description' => __( 'Downloads a Google font family (family, weights, italic) and serves it from this site.', 'page-builder-sandwich' ),
-				'edition'     => 'free',
+				'edition'     => 'pro',
 				'capability'  => 'manage_options (the REST route\'s own check)',
 			),
 			array(
@@ -154,7 +154,7 @@ final class Rest_Map {
 				'name'        => 'pbsw/list-forms',
 				'label'       => __( 'List forms', 'page-builder-sandwich' ),
 				'description' => __( 'Lists the forms built with the Form block and the form plugins it can embed.', 'page-builder-sandwich' ),
-				'edition'     => 'free',
+				'edition'     => 'pro',
 				'capability'  => 'edit_posts (the REST route\'s own check)',
 			),
 			array(
@@ -163,7 +163,7 @@ final class Rest_Map {
 				'name'        => 'pbsw/list-uploaded-icons',
 				'label'       => __( 'List uploaded icons', 'page-builder-sandwich' ),
 				'description' => __( 'Lists the SVG icons uploaded to the icon library, newest first.', 'page-builder-sandwich' ),
-				'edition'     => 'free',
+				'edition'     => 'pro',
 				'capability'  => 'edit_posts (the REST route\'s own check)',
 			),
 			array(
@@ -172,7 +172,7 @@ final class Rest_Map {
 				'name'        => 'pbsw/upload-icon',
 				'label'       => __( 'Upload an icon', 'page-builder-sandwich' ),
 				'description' => __( 'Adds an SVG icon (name, svg markup) to the icon library; the SVG is sanitised first.', 'page-builder-sandwich' ),
-				'edition'     => 'free',
+				'edition'     => 'pro',
 				'capability'  => 'upload_files (the REST route\'s own check)',
 			),
 			array(
@@ -181,7 +181,7 @@ final class Rest_Map {
 				'name'        => 'pbsw/delete-icon',
 				'label'       => __( 'Delete an uploaded icon', 'page-builder-sandwich' ),
 				'description' => __( 'Removes an uploaded icon; blocks that used it keep their own copy.', 'page-builder-sandwich' ),
-				'edition'     => 'free',
+				'edition'     => 'pro',
 				'capability'  => 'delete_post (the REST route\'s own check)',
 			),
 			array(
@@ -190,7 +190,7 @@ final class Rest_Map {
 				'name'        => 'pbsw/get-licence',
 				'label'       => __( 'Read the licence', 'page-builder-sandwich' ),
 				'description' => __( 'Returns this site\'s Page Builder Sandwich plan, licence state, renewal date and what the plan includes.', 'page-builder-sandwich' ),
-				'edition'     => 'free',
+				'edition'     => 'pro',
 				'capability'  => 'manage_options (the REST route\'s own check)',
 			),
 			array(
@@ -209,7 +209,7 @@ final class Rest_Map {
 				'name'        => 'pbsw/disconnect-support',
 				'label'       => __( 'Disconnect from support', 'page-builder-sandwich' ),
 				'description' => __( 'Disconnects this site from support.', 'page-builder-sandwich' ),
-				'edition'     => 'free',
+				'edition'     => 'pro',
 				'capability'  => 'manage_options (the REST route\'s own check)',
 			),
 			array(
@@ -218,7 +218,7 @@ final class Rest_Map {
 				'name'        => 'pbsw/get-support-connection',
 				'label'       => __( 'Read the support connection', 'page-builder-sandwich' ),
 				'description' => __( 'Says whether this site is connected to Zinn Digital® support, and as whom.', 'page-builder-sandwich' ),
-				'edition'     => 'free',
+				'edition'     => 'pro',
 				'capability'  => 'manage_options (the REST route\'s own check)',
 			),
 			array(
@@ -227,7 +227,7 @@ final class Rest_Map {
 				'name'        => 'pbsw/connect-support',
 				'label'       => __( 'Connect to support', 'page-builder-sandwich' ),
 				'description' => __( 'Connects this site to Zinn Digital® support (name, email, consent).', 'page-builder-sandwich' ),
-				'edition'     => 'free',
+				'edition'     => 'pro',
 				'capability'  => 'manage_options (the REST route\'s own check)',
 			),
 			array(
@@ -236,7 +236,7 @@ final class Rest_Map {
 				'name'        => 'pbsw/record-support-consent',
 				'label'       => __( 'Consent to support diagnostics', 'page-builder-sandwich' ),
 				'description' => __( 'Records the administrator\'s consent to send diagnostics with support tickets.', 'page-builder-sandwich' ),
-				'edition'     => 'free',
+				'edition'     => 'pro',
 				'capability'  => 'manage_options (the REST route\'s own check)',
 				'args'        => array(
 					'consent' => array(
@@ -252,7 +252,7 @@ final class Rest_Map {
 				'name'        => 'pbsw/get-diagnostics',
 				'label'       => __( 'Read the site diagnostics', 'page-builder-sandwich' ),
 				'description' => __( 'Returns the diagnostics a support ticket would carry: versions, active plugins, limits and recent errors.', 'page-builder-sandwich' ),
-				'edition'     => 'free',
+				'edition'     => 'pro',
 				'capability'  => 'manage_options (the REST route\'s own check)',
 			),
 			array(
@@ -261,7 +261,7 @@ final class Rest_Map {
 				'name'        => 'pbsw/open-support-ticket',
 				'label'       => __( 'Open a support ticket', 'page-builder-sandwich' ),
 				'description' => __( 'Files a support ticket (subject, message, kind, email), with this site\'s diagnostics when the administrator agreed. It never creates a login or sends one.', 'page-builder-sandwich' ),
-				'edition'     => 'free',
+				'edition'     => 'pro',
 				'capability'  => 'manage_options (the REST route\'s own check)',
 				'args'        => array(
 					'subject'     => array(
@@ -319,7 +319,7 @@ final class Rest_Map {
 				'name'        => 'pbsw/get-migration',
 				'label'       => __( 'Read the legacy migration', 'page-builder-sandwich' ),
 				'description' => __( 'Returns the 5.x content conversion\'s progress and report.', 'page-builder-sandwich' ),
-				'edition'     => 'free',
+				'edition'     => 'pro',
 				'capability'  => 'the REST route\'s own per-item permission check',
 			),
 			array(
@@ -328,7 +328,7 @@ final class Rest_Map {
 				'name'        => 'pbsw/start-migration',
 				'label'       => __( 'Convert legacy content', 'page-builder-sandwich' ),
 				'description' => __( 'Starts (or restarts) converting every 5.x page to blocks; each post is backed up first.', 'page-builder-sandwich' ),
-				'edition'     => 'free',
+				'edition'     => 'pro',
 				'capability'  => 'the REST route\'s own per-item permission check',
 			),
 			array(
@@ -337,7 +337,7 @@ final class Rest_Map {
 				'name'        => 'pbsw/undo-migration',
 				'label'       => __( 'Undo the legacy migration', 'page-builder-sandwich' ),
 				'description' => __( 'Restores every converted post from its backup.', 'page-builder-sandwich' ),
-				'edition'     => 'free',
+				'edition'     => 'pro',
 				'capability'  => 'the REST route\'s own per-item permission check',
 			),
 			array(
@@ -346,7 +346,7 @@ final class Rest_Map {
 				'name'        => 'pbsw/convert-post',
 				'label'       => __( 'Convert one legacy page', 'page-builder-sandwich' ),
 				'description' => __( 'Converts one 5.x page to blocks (backed up first).', 'page-builder-sandwich' ),
-				'edition'     => 'free',
+				'edition'     => 'pro',
 				'capability'  => 'the REST route\'s own per-item permission check',
 			),
 			array(
@@ -355,7 +355,7 @@ final class Rest_Map {
 				'name'        => 'pbsw/undo-convert-post',
 				'label'       => __( 'Undo one conversion', 'page-builder-sandwich' ),
 				'description' => __( 'Restores one converted page from its backup.', 'page-builder-sandwich' ),
-				'edition'     => 'free',
+				'edition'     => 'pro',
 				'capability'  => 'the REST route\'s own per-item permission check',
 			),
 			array(
@@ -369,7 +369,7 @@ final class Rest_Map {
 				'name'        => 'pbsw/get-settings',
 				'label'       => __( 'Read the plugin settings', 'page-builder-sandwich' ),
 				'description' => __( 'Returns the front-end class prefix, the beta-updates state, what a block dropped at the top level of a page is wrapped in (drop_wrap: none, row or container) and whether AI agents (MCP) are allowed.', 'page-builder-sandwich' ),
-				'edition'     => 'free',
+				'edition'     => 'pro',
 				'capability'  => 'manage_options (the REST route\'s own check)',
 			),
 			array(
@@ -378,7 +378,7 @@ final class Rest_Map {
 				'name'        => 'pbsw/update-settings',
 				'label'       => __( 'Change the plugin settings', 'page-builder-sandwich' ),
 				'description' => __( 'Changes the front-end class prefix (1 to 8 lowercase letters or digits, starting with a letter) and/or what a block dropped at the top level of a page is wrapped in, in the editor (drop_wrap: none, row or container) and/or turns AI agents (MCP) on or off (mcp: false removes every ability and the MCP endpoint).', 'page-builder-sandwich' ),
-				'edition'     => 'free',
+				'edition'     => 'pro',
 				'capability'  => 'manage_options (the REST route\'s own check)',
 			),
 			array(
@@ -392,7 +392,7 @@ final class Rest_Map {
 				'name'        => 'pbsw/export-designs',
 				'label'       => __( 'Export designs and settings', 'page-builder-sandwich' ),
 				'description' => __( 'Exports the chosen templates and patterns (ids) and, optionally, settings as one package for another site.', 'page-builder-sandwich' ),
-				'edition'     => 'free',
+				'edition'     => 'pro',
 				'capability'  => 'manage_options (the REST route\'s own check)',
 			),
 			array(
@@ -401,7 +401,7 @@ final class Rest_Map {
 				'name'        => 'pbsw/import-designs',
 				'label'       => __( 'Import designs and settings', 'page-builder-sandwich' ),
 				'description' => __( 'Imports a Page Builder Sandwich design package (dryRun first to see what would change; mode: skip or replace; media; settings).', 'page-builder-sandwich' ),
-				'edition'     => 'free',
+				'edition'     => 'pro',
 				'capability'  => 'manage_options (the REST route\'s own check)',
 			),
 			array(
@@ -410,7 +410,7 @@ final class Rest_Map {
 				'name'        => 'pbsw/list-transferable',
 				'label'       => __( 'List what can be exported', 'page-builder-sandwich' ),
 				'description' => __( 'Lists the templates, patterns and settings that can be exported to another site.', 'page-builder-sandwich' ),
-				'edition'     => 'free',
+				'edition'     => 'pro',
 				'capability'  => 'manage_options (the REST route\'s own check)',
 			),
 			array(

@@ -9,14 +9,14 @@ declare( strict_types = 1 );
 
 namespace ZinnDigital\PBS\Ai;
 
-use ZinnDigital\PBS\Mcp\Abilities;
+use ZinnDigital\PBS\Cloud\Patterns;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 /**
- * The writing helpers behind the editor's AI menu, the REST routes and the MCP abilities.
+ * The writing helpers behind the editor's AI menu, and the REST routes.
  */
 final class Writer {
 
@@ -112,7 +112,7 @@ final class Writer {
 		if ( mb_strlen( $description ) < 5 || mb_strlen( $description ) > 2000 ) {
 			return new \WP_Error( 'pbsw_ai_no_description', __( 'Describe the section in a sentence (up to 2,000 characters).', 'page-builder-sandwich' ), array( 'status' => 400 ) );
 		}
-		$library = Abilities::sections();
+		$library = self::sections();
 		if ( array() === $library ) {
 			return new \WP_Error( 'pbsw_no_sections', __( 'There are no sections in the library to build from.', 'page-builder-sandwich' ), array( 'status' => 500 ) );
 		}
@@ -180,6 +180,24 @@ final class Writer {
 			}
 			$out += $saved;
 		}
+
+		return $out;
+	}
+
+	/**
+	 * Every registered Page Builder Sandwich section (the free set, and the Pro library's when it
+	 * is loaded), by name.
+	 *
+	 * @return array<string, array<string, mixed>>
+	 */
+	public static function sections(): array {
+		$out = array();
+		foreach ( \WP_Block_Patterns_Registry::get_instance()->get_all_registered() as $pattern ) {
+			if ( in_array( Patterns::CATEGORY, (array) ( $pattern['categories'] ?? array() ), true ) ) {
+				$out[ (string) $pattern['name'] ] = $pattern;
+			}
+		}
+		ksort( $out );
 
 		return $out;
 	}

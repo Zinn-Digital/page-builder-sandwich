@@ -60,10 +60,12 @@ final class Rest {
 							'required' => false,
 						),
 						// dotorg-omit:end
+						// dotorg-omit:begin
 						'mcp'       => array(
 							'type'     => 'boolean',
 							'required' => false,
 						),
+						// dotorg-omit:end
 						'drop_wrap' => array(
 							'type'     => 'string',
 							'enum'     => Settings::DROP_WRAPS,
@@ -106,9 +108,11 @@ final class Rest {
 			$input['prefix'] = (string) $request->get_param( 'prefix' );
 		}
 		// dotorg-omit:end
+		// dotorg-omit:begin
 		if ( null !== $request->get_param( 'mcp' ) ) {
 			$input['mcp'] = (bool) $request->get_param( 'mcp' );
 		}
+		// dotorg-omit:end
 		if ( null !== $request->get_param( 'drop_wrap' ) ) {
 			$input['drop_wrap'] = (string) $request->get_param( 'drop_wrap' );
 		}
@@ -128,13 +132,19 @@ final class Rest {
 	 * @return array<string, mixed>
 	 */
 	private static function payload(): array {
-		return array(
-			'prefix'        => Settings::get()['prefix'],
-			'prefix_locked' => Settings::prefix_locked(),
-			'beta'          => Licensing::beta(),
-			'drop_wrap'     => Settings::drop_wrap(),
-			// The switch as saved, and what is live on THIS request (the kit booted before it).
-			'mcp'           => array( 'saved' => Settings::get()['mcp'] ) + \ZinnDigital\PBS\McpKit\Server::describe(),
+		/**
+		 * The settings as the screen reads them; the Pro package adds its own.
+		 *
+		 * @param array<string, mixed> $payload The settings.
+		 */
+		return (array) apply_filters(
+			'pbsw_settings_payload',
+			array(
+				'prefix'        => Settings::get()['prefix'],
+				'prefix_locked' => Settings::prefix_locked(),
+				'beta'          => Licensing::beta(),
+				'drop_wrap'     => Settings::drop_wrap(),
+			)
 		);
 	}
 }

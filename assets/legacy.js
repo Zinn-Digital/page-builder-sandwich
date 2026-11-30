@@ -318,6 +318,8 @@
 
 	// Under reduced motion the same player is placed where 5.x placed it, paused: no autoplay, no
 	// loop (WCAG 2.2.2), so the row still shows the video's frame rather than an empty layer.
+	// wporg-consent: called only from playButton()'s click handler: no request to YouTube or
+	// Vimeo until the visitor presses play (legacy-js.test.js proves no iframe before the click).
 	function embedSrc( data ) {
 		var id = encodeURIComponent( data.id );
 		if ( 'vimeo' === data.type ) {
@@ -360,11 +362,11 @@
 		var webm = el.getAttribute( D + 'video-webm' );
 		var mp4 = el.getAttribute( D + 'video-mp4' );
 		var url = el.getAttribute( D + 'video-url' );
-		var box, inner, source, tint, bg;
+		var box, inner, source;
 
 		// Stale players saved into the content by the 5.x editor are replaced — including one a
 		// conversion moved into a column of this row (but not one belonging to a nested row).
-		all( '.' + P + 'video-bg', el ).forEach( function ( stale ) {
+		all( '.' + P + 'video-bg, .' + P + 'video-play', el ).forEach( function ( stale ) {
 			if ( stale.parentNode.closest( VIDEO_HOSTS ) === el ) {
 				stale.parentNode.removeChild( stale );
 			}
@@ -403,16 +405,35 @@
 				}
 			} );
 		} else {
-			inner = doc.createElement( 'iframe' );
-			inner.setAttribute( 'src', embedSrc( videoData( url ) ) );
-			inner.setAttribute( 'title', CFG.videoTitle || '' );
-			inner.setAttribute( 'tabindex', '-1' );
-			inner.setAttribute( 'allow', 'autoplay; encrypted-media; picture-in-picture' );
-			inner.setAttribute( 'frameborder', '0' );
+			// A YouTube or Vimeo background is a third-party request: nothing is loaded from the
+			// video host until the visitor asks for it (WordPress.org guideline 7, review
+			// 2026-11-30). The row's background image is the poster until then (the stylesheet
+			// hides the row's own background on video rows, so the box carries it).
+			box.style.backgroundImage = el.style.backgroundImage;
+			box.style.backgroundSize = 'cover';
+			box.style.backgroundPosition = 'center';
+			el.insertBefore( box, el.firstChild );
+			layer( el, box );
+			el.appendChild( playButton( el, box, url ) );
+			return;
 		}
 		box.appendChild( inner );
+		tintVideo( el, box, inner );
 
-		// A tinted row (an rgba() overlay in its background) tints its video the same way.
+		el.insertBefore( box, el.firstChild );
+		layer( el, box );
+		if ( ! reduced ) {
+			try {
+				inner.play().catch( function () {} );
+			} catch {
+				// Not every environment can play; the poster stays.
+			}
+		}
+	}
+
+	// A tinted row (an rgba() overlay in its background) tints its video the same way.
+	function tintVideo( el, box, inner ) {
+		var tint, bg;
 		if ( /rgba\(/i.test( el.style.backgroundImage ) ) {
 			tint = /(rgba\(\s*[\d.]+\s*,\s*[\d.]+\s*,\s*[\d.]+\s*,\s*)([\d.]+)(.*)/i;
 			bg = el.style.backgroundColor;
@@ -421,20 +442,34 @@
 		} else {
 			inner.style.opacity = '1';
 		}
+	}
 
-		el.insertBefore( box, el.firstChild );
-		layer( el, box );
-		if ( 'VIDEO' === inner.tagName ) {
-			if ( ! reduced ) {
-				try {
-					inner.play().catch( function () {} );
-				} catch {
-					// Not every environment can play; the poster stays.
-				}
+	// The opt-in button sits outside the aria-hidden video box, so it can be reached and read.
+	function playButton( el, box, url ) {
+		var btn = doc.createElement( 'button' );
+		btn.setAttribute( 'type', 'button' );
+		btn.className = P + 'video-play';
+		btn.textContent = CFG.videoPlay || CFG.videoTitle || '';
+		btn.setAttribute( 'title', CFG.videoNotice || '' );
+		btn.style.position = 'absolute';
+		btn.style.insetInlineEnd = '.75em';
+		btn.style.insetBlockEnd = '.75em';
+		btn.style.zIndex = '1';
+		btn.addEventListener( 'click', function () {
+			var inner = doc.createElement( 'iframe' );
+			inner.setAttribute( 'src', embedSrc( videoData( url ) ) );
+			inner.setAttribute( 'title', CFG.videoTitle || '' );
+			inner.setAttribute( 'tabindex', '-1' );
+			inner.setAttribute( 'allow', 'autoplay; encrypted-media; picture-in-picture' );
+			inner.setAttribute( 'frameborder', '0' );
+			box.appendChild( inner );
+			tintVideo( el, box, inner );
+			if ( btn.parentNode ) {
+				btn.parentNode.removeChild( btn );
 			}
-		} else {
 			resizeEmbed( el );
-		}
+		} );
+		return btn;
 	}
 
 	function videoRows() {
@@ -715,36 +750,77 @@
 
 	/* ── maps ────────────────────────────────────────────────────────────────────────────── */
 	// 5.x loaded the Maps JavaScript API with a site key (and showed an empty box without one).
-	// The keyless embed shows the same place at the same zoom, loaded lazily. Custom map colours
+	// The keyless embed shows the same place at the same zoom. Nothing is requested from Google
+	// until the visitor asks for the map: the box shows a button first (WordPress.org guideline 7,
+	// review 2026-11-30: no third-party request without the visitor's opt-in). Custom map colours
 	// and marker images have no embed equivalent.
 
-	function initMap( el ) {
-		var center, m, zoom, frame, lang;
-		if ( el.querySelector( 'iframe' ) ) {
-			return;
-		}
+	// wporg-consent: called only from loadMap(), which only the map box's button click runs: no
+	// request to Google until the visitor asks for the map (legacy-js.test.js).
+	function mapSrc( el ) {
+		var center, m, zoom, lang;
 		center = ( el.getAttribute( 'data-center' ) || '37.09024, -95.712891' ).trim();
 		m = center.match( /^([-+]?\d{1,2}([.]\d+)?)\s*,?\s*([-+]?\d{1,3}([.]\d+)?)$/ );
 		zoom = parseInt( el.getAttribute( 'data-zoom' ), 10 ) || 3;
 		lang = ( root.getAttribute( 'lang' ) || '' ).split( '-' )[ 0 ];
-		frame = doc.createElement( 'iframe' );
-		frame.setAttribute(
-			'src',
+		return (
 			'https://maps.google.com/maps?q=' +
-				encodeURIComponent( m ? m[ 1 ] + ',' + m[ 3 ] : center ) +
-				'&z=' +
-				zoom +
-				( lang ? '&hl=' + encodeURIComponent( lang ) : '' ) +
-				'&output=embed'
+			encodeURIComponent( m ? m[ 1 ] + ',' + m[ 3 ] : center ) +
+			'&z=' +
+			zoom +
+			( lang ? '&hl=' + encodeURIComponent( lang ) : '' ) +
+			'&output=embed'
 		);
+	}
+
+	function loadMap( el ) {
+		var frame, gate;
+		if ( el.querySelector( 'iframe' ) ) {
+			return;
+		}
+		gate = el.querySelector( '.' + P + 'map-consent' );
+		if ( gate ) {
+			gate.parentNode.removeChild( gate );
+		}
+		frame = doc.createElement( 'iframe' );
+		frame.setAttribute( 'src', mapSrc( el ) );
 		frame.setAttribute( 'title', CFG.mapTitle || '' );
-		frame.setAttribute( 'loading', 'lazy' );
 		frame.setAttribute( 'referrerpolicy', 'no-referrer-when-downgrade' );
 		frame.style.border = '0';
 		frame.style.width = '100%';
 		frame.style.height = '100%';
 		frame.style.display = 'block';
 		el.appendChild( frame );
+	}
+
+	function initMap( el ) {
+		var gate, btn, note;
+		if ( el.querySelector( 'iframe' ) || el.querySelector( '.' + P + 'map-consent' ) ) {
+			return;
+		}
+		gate = doc.createElement( 'div' );
+		gate.className = P + 'map-consent';
+		gate.style.display = 'flex';
+		gate.style.flexDirection = 'column';
+		gate.style.alignItems = 'center';
+		gate.style.justifyContent = 'center';
+		gate.style.gap = '.5em';
+		gate.style.blockSize = '100%';
+		gate.style.minBlockSize = '12em';
+		gate.style.padding = '1em';
+		gate.style.textAlign = 'center';
+		btn = doc.createElement( 'button' );
+		btn.setAttribute( 'type', 'button' );
+		btn.className = P + 'map-load';
+		btn.textContent = CFG.mapLoad || CFG.mapTitle || '';
+		btn.addEventListener( 'click', function () {
+			loadMap( el );
+		} );
+		note = doc.createElement( 'small' );
+		note.textContent = CFG.mapNotice || '';
+		gate.appendChild( btn );
+		gate.appendChild( note );
+		el.appendChild( gate );
 	}
 
 	/* ── responsive embedded videos ──────────────────────────────────────────────────────── */

@@ -10,6 +10,7 @@ declare( strict_types = 1 );
 namespace ZinnDigital\PBS\Assets;
 
 use ZinnDigital\PBS\Assets;
+use ZinnDigital\PBS\Core\Css;
 use ZinnDigital\PBS\Core\Templates;
 use ZinnDigital\PBS\Migrate\Media;
 use ZinnDigital\PBS\Settings;
@@ -133,8 +134,10 @@ final class Legacy {
 	}
 
 	/**
-	 * Register both style keys: a string, never in REST, tags stripped on save, and only a user who may post
-	 * unfiltered HTML may write one, or a no-user WP-CLI command (anyone else's value is saved as an empty string).
+	 * Register both style keys: a string, never in REST, and READ-ONLY. The plugin never stores CSS: these keys
+	 * only carry what the 5.x editor saved, and that is printed through the allow-list in post_style(). Any
+	 * write, by anyone (an administrator, REST, WP-CLI, WP-Cron), is saved as an empty string (WordPress.org
+	 * review 2026-11-30: no saving of arbitrary custom CSS).
 	 *
 	 * @return void
 	 */
@@ -147,25 +150,11 @@ final class Legacy {
 					'type'              => 'string',
 					'single'            => true,
 					'show_in_rest'      => false,
-					// Saved without unfiltered_html (the form, REST, a visitor, real WP-Cron), it is stripped.
-					'sanitize_callback' => static fn( $value ): string => self::may_write_style() ? wp_strip_all_tags( (string) $value ) : '',
-					'auth_callback'     => static fn(): bool => current_user_can( 'unfiltered_html' ),
+					'sanitize_callback' => static fn(): string => '',
+					'auth_callback'     => static fn(): bool => false,
 				)
 			);
 		}
-	}
-
-	/**
-	 * Whether this write may store a stylesheet: a user with unfiltered_html, or a WP-CLI command with no user,
-	 * which core trusts the same way (WP-CLI removes kses for it on purpose). Any other no-user write may not.
-	 *
-	 * @return bool
-	 */
-	public static function may_write_style(): bool {
-		if ( current_user_can( 'unfiltered_html' ) ) {
-			return true;
-		}
-		return defined( 'WP_CLI' ) && WP_CLI && 0 === get_current_user_id();
 	}
 
 	/**
@@ -636,6 +625,8 @@ final class Legacy {
 	 * @return string
 	 */
 	public static function post_style( string $css, string $prefix ): string {
+		// wporg-allowlist: allowed_rules() (legacy selectors, at most one @media, declarations
+		// through Core\Css::sanitize_declarations); the stored value is printed only through here.
 		// What wp_strip_all_tags() does (script/style bodies, then tags), and then no `<` at all:
 		// no element can be closed or opened from here, whatever the stored value holds. A `>` on
 		// its own cannot, and it is CSS's child combinator (`.pbs-col > p`), so it stays.
@@ -644,18 +635,202 @@ final class Legacy {
 		$css = str_replace( '<', '', $css );
 		// Legacy 4.4.2 wrote the literal `undefined` into some rules; legacy removed it on output.
 		$css = str_replace( 'undefined', '', $css );
-		// Nothing that loads or runs anything: no imports, no scripts in url(), no IE expressions.
+		// Plain spellings of what loads or runs are cut first (the allow-list below drops them too).
 		$css = (string) preg_replace( '/@import[^;]*;?/i', '', $css );
 		$css = (string) preg_replace( '/url\(\s*[\'"]?\s*(?:javascript|vbscript|data)\s*:[^)]*\)/i', 'none', $css );
 		$css = (string) preg_replace( '/expression\s*\(|behavior\s*:|-moz-binding\s*:/i', '', $css );
 		$css = (string) preg_replace( '/(?:javascript|vbscript)\s*:/i', '', $css );
-		// A CSS escape or a comment can spell any of those (`expr\65ssion(`, `java\73cript:`, `\3c/style`):
-		// decode both on a copy, and if a forbidden token appears there the whole stylesheet is refused.
+		// A CSS escape or a comment can spell one (`expr\65ssion(`, `java\73cript:`, `\3c/style`):
+		// decode both on a copy, and if one appears there the whole stylesheet is refused.
 		if ( self::spells_forbidden( $css ) ) {
 			return '';
 		}
-		$css = str_replace( 'data-pbs-', 'data-' . $prefix . '-l-', $css );
-		return trim( self::rewrite_tokens( $css, $prefix ) );
+		$css = (string) preg_replace( '#/\*.*?(?:\*/|$)#s', '', $css );
+		// An ALLOW-list, not a deny-list (WordPress.org review 2026-11-30): only what the 5.x editor
+		// wrote is printed — rules whose selector names a legacy element, inside at most an @media,
+		// with declarations WordPress itself accepts. Everything else is dropped.
+		$css = implode( '', self::allowed_rules( $css, false ) );
+		return trim( self::rewrite_tokens( str_replace( 'data-pbs-', 'data-' . $prefix . '-l-', $css ), $prefix ) );
+	}
+
+	/**
+	 * The rules of a stylesheet that pass the allow-list, in order.
+	 *
+	 * @param string $css      Stylesheet with tags and comments removed.
+	 * @param bool   $in_media Whether this is the body of an @media block (no further nesting).
+	 * @return array<int, string>
+	 */
+	private static function allowed_rules( string $css, bool $in_media ): array {
+		$out = array();
+		$len = strlen( $css );
+		$pos = 0;
+		while ( $pos < $len ) {
+			$open = strpos( $css, '{', $pos );
+			if ( false === $open ) {
+				break;
+			}
+			$close = self::matching_brace( $css, $open );
+			if ( null === $close ) {
+				break;
+			}
+			$prelude = substr( $css, $pos, $open - $pos );
+			$body    = substr( $css, $open + 1, $close - $open - 1 );
+			$pos     = $close + 1;
+			// A stray statement before the rule (`@import …;`, a lone `}`) is not part of its selector.
+			$cut = max( (int) strrpos( $prelude, ';' ), (int) strrpos( $prelude, '}' ) );
+			if ( $cut > 0 || ( '' !== $prelude && ( ';' === $prelude[0] || '}' === $prelude[0] ) ) ) {
+				$prelude = substr( $prelude, $cut + 1 );
+			}
+			$prelude = trim( $prelude );
+			if ( '@' === substr( $prelude, 0, 1 ) ) {
+				// @media is the only at-rule, and only one level deep.
+				if ( ! $in_media && 1 === preg_match( '/^@media\s+([a-z0-9\s:(),.\-]+)$/i', $prelude, $m ) ) {
+					$inner = self::allowed_rules( $body, true );
+					if ( array() !== $inner ) {
+						$out[] = '@media ' . trim( (string) preg_replace( '/\s+/', ' ', $m[1] ) ) . '{' . implode( '', $inner ) . '}';
+					}
+				}
+				continue;
+			}
+			if ( ! self::selector_ok( $prelude ) ) {
+				continue;
+			}
+			$decls = self::allowed_declarations( $body );
+			if ( '' !== $decls ) {
+				$out[] = $prelude . '{' . $decls . '}';
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * The offset of the `}` closing the `{` at $open, quotes respected, or null when unclosed.
+	 *
+	 * @param string $css  Stylesheet.
+	 * @param int    $open Offset of a `{`.
+	 * @return int|null
+	 */
+	private static function matching_brace( string $css, int $open ): ?int {
+		$depth = 0;
+		$quote = '';
+		$len   = strlen( $css );
+		for ( $i = $open; $i < $len; $i++ ) {
+			$c = $css[ $i ];
+			if ( '' !== $quote ) {
+				if ( '\\' === $c ) {
+					++$i;
+				} elseif ( $c === $quote ) {
+					$quote = '';
+				}
+			} elseif ( '"' === $c || "'" === $c ) {
+				$quote = $c;
+			} elseif ( '{' === $c ) {
+				++$depth;
+			} elseif ( '}' === $c && 0 === --$depth ) {
+				return $i;
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * Whether a selector list is one the 5.x editor wrote: safe characters only, and every
+	 * selector in it names a legacy element (`.pbs-…`, `.pbsguid-…` or `[data-pbs-…`).
+	 *
+	 * @param string $selector Selector list.
+	 * @return bool
+	 */
+	private static function selector_ok( string $selector ): bool {
+		if ( '' === $selector || strlen( $selector ) > 1000 || 1 !== preg_match( '/^[A-Za-z0-9_\-.#\s,>+~:()\[\]="\'*^$|]+$/', $selector ) ) {
+			return false;
+		}
+		foreach ( explode( ',', $selector ) as $one ) {
+			if ( 1 !== preg_match( '/\.pbs-|\.pbsguid-|\[data-pbs-/', $one ) ) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/**
+	 * A rule body's declarations that pass: `content` only as a quoted string, `url()` only
+	 * relative or on this site's host, and everything else through WordPress's safecss_filter_attr()
+	 * (via Css, which also refuses markup, escapes and script hooks).
+	 *
+	 * @param string $body Rule body.
+	 * @return string `prop: value;prop: value`.
+	 */
+	private static function allowed_declarations( string $body ): string {
+		$out = array();
+		foreach ( Css::split( $body ) as $decl ) {
+			$colon = strpos( $decl, ':' );
+			if ( false === $colon ) {
+				continue;
+			}
+			$prop  = strtolower( trim( substr( $decl, 0, $colon ) ) );
+			$value = trim( substr( $decl, $colon + 1 ) );
+			if ( 'content' === $prop ) {
+				if ( self::content_ok( $value ) ) {
+					$out[] = 'content: ' . $value;
+				}
+				continue;
+			}
+			if ( ! self::urls_ok( $value ) ) {
+				continue;
+			}
+			$clean = Css::sanitize_declarations( $prop . ': ' . $value );
+			if ( '' !== $clean ) {
+				$out[] = $clean;
+			}
+		}
+		return implode( ';', $out );
+	}
+
+	/**
+	 * Whether a `content` value is one quoted string. Its escapes may only name non-ASCII
+	 * characters (the 5.x editor wrote `"\201C"` for a curly quote); `\3c` and friends are refused.
+	 *
+	 * @param string $value Declaration value.
+	 * @return bool
+	 */
+	private static function content_ok( string $value ): bool {
+		if ( 1 !== preg_match( '/^(["\'])((?:[^"\'\\\\<>{};]|\\\\[0-9a-fA-F]{1,6}\s?)*)\1$/', $value, $m ) ) {
+			return false;
+		}
+		preg_match_all( '/\\\\([0-9a-fA-F]{1,6})/', $m[2], $esc );
+		foreach ( $esc[1] as $hex ) {
+			if ( hexdec( $hex ) < 0x80 ) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/**
+	 * Whether every `url()` in a value is relative or on this site's own host.
+	 *
+	 * @param string $value Declaration value.
+	 * @return bool
+	 */
+	private static function urls_ok( string $value ): bool {
+		if ( false === stripos( $value, 'url' ) ) {
+			return true;
+		}
+		$count = preg_match_all( '/url\s*\(\s*([\'"]?)([^\'")\s]*)\1\s*\)/i', $value, $m );
+		if ( 0 === $count || substr_count( strtolower( $value ), 'url' ) !== $count ) {
+			return false;
+		}
+		$home = function_exists( 'home_url' ) ? strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) : '';
+		foreach ( $m[2] as $url ) {
+			if ( 1 === preg_match( '#^(?:https?:)?//([^/\s?\#:]+)#i', $url, $host ) ) {
+				if ( '' === $home || strtolower( $host[1] ) !== $home ) {
+					return false;
+				}
+			} elseif ( 1 === preg_match( '#^[a-z][a-z0-9+.\-]*:#i', $url ) ) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	/**

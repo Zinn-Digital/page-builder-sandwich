@@ -3,7 +3,7 @@
  * The developer platform (P16): the public PHP API (api.php: pbsw_register_block,
  * pbsw_register_dynamic_source, pbsw_register_condition, pbsw_register_form_action,
  * pbsw_register_style_control,
- * pbsw_get_extensions), its registry, and the extensions list (REST + MCP).
+ * pbsw_get_extensions), its registry, and the extensions list (REST).
  *
  * @package ZinnDigital\PBS
  */

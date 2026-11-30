@@ -140,7 +140,9 @@ final class Matrix {
 		'adm-4'    => 'free',
 		'adm-5'    => 'free',
 		'adm-6'    => 'free',
+		// dotorg-omit:begin
 		'adm-7'    => 'personal',
+		// dotorg-omit:end
 		'adm-8'    => 'personal',
 		'adm-9'    => 'free',
 		'adm-10'   => 'free',
@@ -299,7 +301,9 @@ final class Matrix {
 		'adm-4'    => array( 15, false ),
 		'adm-5'    => array( 15, false ),
 		'adm-6'    => array( 15, false ),
+		// dotorg-omit:begin
 		'adm-7'    => array( 15, true ),
+		// dotorg-omit:end
 		'adm-8'    => array( 15, true ),
 		'adm-9'    => array( 15, false ),
 		'adm-10'   => array( 15, false ),
@@ -501,7 +505,9 @@ final class Matrix {
 			'adm-4'    => __( 'Cross-promotion between the two plugins', 'page-builder-sandwich' ),
 			'adm-5'    => __( 'Zinn Digital® hosting promotion', 'page-builder-sandwich' ),
 			'adm-6'    => __( 'Pro licensing through Freemius (latest SDK)', 'page-builder-sandwich' ),
+			// dotorg-omit:begin
 			'adm-7'    => __( 'Free trial of Pro', 'page-builder-sandwich' ),
+			// dotorg-omit:end
 			'adm-8'    => __( 'Bundle: Page Builder Sandwich Pro + Tranzly Pro', 'page-builder-sandwich' ),
 			'adm-9'    => __( 'Credited to Zinn Digital® Ltd', 'page-builder-sandwich' ),
 			'adm-10'   => __( 'Synced to GitHub like our other plugins', 'page-builder-sandwich' ),

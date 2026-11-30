@@ -33,7 +33,7 @@ export default function AgentReady( { report } ) {
 			<PanelBody title={ title } initialOpen>
 				<p>
 					{ __(
-						'Zinn® SEO scores how ready this site is for AI agents and answer engines (robots access, llms.txt, sitemaps, structured data and MCP) and fixes each gap in one click.',
+						'Zinn® SEO scores how ready this site is for AI agents and answer engines (robots access, llms.txt, sitemaps and structured data) and fixes each gap in one click.',
 						'page-builder-sandwich'
 					) }
 				</p>

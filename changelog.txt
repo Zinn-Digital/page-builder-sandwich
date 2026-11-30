@@ -27,7 +27,7 @@ Every release of page-builder-sandwich, newest first. readme.txt lists the lates
 * WordPress.org review fixes and a shared admin kit update (diagnostics and promotions panels).
 
 = 6.37.13 =
-* WordPress.org review fixes: page styles and unfiltered HTML are only saved for users allowed to post them, old pages are converted in the background as the user who asked and wait for an administrator when they need one, stored AI keys are sealed with a random key for each site, the WordPress.org version no longer carries the MCP sign-in or any Pro code, and the Tajik and Somali translations are corrected.
+* WordPress.org review fixes: page styles and unfiltered HTML are only saved for users allowed to post them, old pages are converted in the background as the user who asked and wait for an administrator when they need one, stored AI keys are sealed with a random key for each site, the WordPress.org version no longer carries the AI connector sign-in or any Pro code, and the Tajik and Somali translations are corrected.
 
 = 6.37.12 =
 * WP-CLI commands now use the plugin's four-letter prefix: `wp pbsw export`, `wp pbsw import`, `wp pbsw migrate` (Pro: `wp pbsw replace`, `wp pbsw importers`).
@@ -89,10 +89,10 @@ Every release of page-builder-sandwich, newest first. readme.txt lists the lates
 * Translation fix: Amharic, Burmese, Khmer and Hausa strings no longer end with a Chinese full stop.
 
 = 6.36.41 =
-* The AI agents (MCP) panel now says to add the connection address as a custom MCP server in ChatGPT; developer mode is no longer needed.
+* The AI agents panel now says to add the connection address as a custom connector in ChatGPT; developer mode is no longer needed.
 
 = 6.36.40 =
-* WordPress.org review: the free plugin no longer contains the third-party review-service API integration, its daily refresh, its AI-agent (MCP) actions or its readme references. The Reviews block (Google, plus more review sources) stays in Pro.
+* WordPress.org review: the free plugin no longer contains the third-party review-service API integration, its daily refresh, its AI-agent actions or its readme references. The Reviews block (Google, plus more review sources) stays in Pro.
 
 = 6.36.39 =
 * New: give any section or container a Label from its Layout settings; the name shows on the row in the editor and in Layers, and is never printed on the page.
@@ -119,7 +119,7 @@ Every release of page-builder-sandwich, newest first. readme.txt lists the lates
 * Dependency security update.
 
 = 6.36.31 =
-* Security: the AI-app sign-in's "Disconnect" action checks the signed-in user's capability as well as the nonce (shared MCP kit; WordPress.org review standards).
+* Security: the AI-app sign-in's "Disconnect" action checks the signed-in user's capability as well as the nonce (shared AI connector kit; WordPress.org review standards).
 
 = 6.36.30 =
 * Security: the kit importer checks your permissions again itself, and only updates a page it imported before if you are allowed to edit that page.
@@ -162,7 +162,7 @@ Every release of page-builder-sandwich, newest first. readme.txt lists the lates
 * Fix: on block themes, Appearance › Menus is available again so the Navigation Menu block has menus to show.
 
 = 6.36.21 =
-* WordPress MCP adapter updated to 0.7.1 (MCP protocol 2026-07-28, session-storage security fix); no deprecation notice from the bundled copy.
+* Bundled AI connector adapter updated to 0.7.1 (protocol 2026-07-28, session-storage security fix); no deprecation notice from the bundled copy.
 
 = 6.36.20 =
 * When a Pro trial or licence ends, pages keep working on the free edition: each Pro block shows its free version (or is hidden when there is none), and the editor offers Upgrade, or Convert to the free version, per block or all at once. Paying restores Pro instantly, with nothing lost.
@@ -183,7 +183,7 @@ Every release of page-builder-sandwich, newest first. readme.txt lists the lates
 * Comparison table block: mobile-first layout with plan cards, sticky header toggle, row groups and an only-differences filter; translated into every bundled language.
 
 = 6.36.13 =
-* AI agents (MCP): this plugin's tools now always appear to your AI app, even when another Zinn® plugin on the same site is an older version.
+* AI agents: this plugin's tools now always appear to your AI app, even when another Zinn® plugin on the same site is an older version.
 
 = 6.36.12 =
 * The built-in AI model catalogue is refreshed to the latest signed list.
@@ -192,21 +192,21 @@ Every release of page-builder-sandwich, newest first. readme.txt lists the lates
 * Maintenance release: comes with the latest list of recommended AI models.
 
 = 6.36.10 =
-* More dependable AI app sign-in (MCP): Claude, ChatGPT and other AI apps connect to your site the same way whether a visitor, a scheduled task or a WP-CLI command started WordPress.
+* More dependable AI app sign-in: Claude, ChatGPT and other AI apps connect to your site the same way whether a visitor, a scheduled task or a WP-CLI command started WordPress.
 
 = 6.36.9 =
 * Privacy: the recommended AI models list is downloaded only when you tick its daily check under Settings → AI providers; connecting to Zinn® credits no longer turns it on. In the Pro edition, a site connected to Zinn® keeps its list current, and the screen says so.
 
 = 6.36.8 =
-* Faster and lighter on servers: WP-CLI commands, scheduled tasks and AI agents (MCP) on your site now start with far less memory, so they keep working beside large plugins such as WooCommerce.
+* Faster and lighter on servers: WP-CLI commands, scheduled tasks and AI agents on your site now start with far less memory, so they keep working beside large plugins such as WooCommerce.
 
 = 6.36.7 =
-* AI agent (MCP) tools load faster and use less memory.
+* AI agent tools load faster and use less memory.
 
 = 6.36.6 =
 * WP-CLI import and export (`wp pbs export|import`) now require `--user=<admin>` instead of acting as an administrator.
 * Every inline stylesheet is escaped as it is printed, and scripts are always loaded as files, never printed inline.
-* No JSON escaping is switched off in printed output, including the MCP connection's sign-in response.
+* No JSON escaping is switched off in printed output, including the AI connector's sign-in response.
 
 = 6.36.5 =
 * AI model lists keep themselves current: retired models leave every picker and saved choices move to the newest model of the same family.
@@ -245,10 +245,10 @@ Every release of page-builder-sandwich, newest first. readme.txt lists the lates
 * Security: build toolchain dependencies patched (postcss-selector-parser, smol-toml, shell-quote, source-map-js, katex). No change to the shipped plugin code.
 
 = 6.34.13 =
-* WordPress.org readme: External services now lists the AI-app sign-in (MCP client metadata) request and is shorter; the changelog no longer names Pro-only abilities.
+* WordPress.org readme: External services now lists the AI-app sign-in (client metadata) request and is shorter; the changelog no longer names Pro-only abilities.
 
 = 6.34.12 =
-* Security-scan annotation on the AI agents (MCP) sign-in screen (no behaviour change): every value on its Allow button is escaped.
+* Security-scan annotation on the AI agents sign-in screen (no behaviour change): every value on its Allow button is escaped.
 
 = 6.34.11 =
 * Dark admin scheme: WordPress link-styled buttons (the AI agents panel's Disconnect) and the language-pack and Pro notes are readable (WCAG AA contrast).
@@ -257,7 +257,7 @@ Every release of page-builder-sandwich, newest first. readme.txt lists the lates
 * Security-scan annotation on the Beaver Builder importer (no behaviour change): its unserialize() call never instantiates a class.
 
 = 6.34.9 =
-* Admin screens in dark mode: help text and the AI agents (MCP) configuration block are readable (contrast 4.5:1).
+* Admin screens in dark mode: help text and the AI agents configuration block are readable (contrast 4.5:1).
 
 = 6.34.8 =
 * Fix: the casino comparison table's caption no longer breaks one word per line on phones.
@@ -289,10 +289,10 @@ Every release of page-builder-sandwich, newest first. readme.txt lists the lates
 * SEO and performance: SEO plugins analyse the rendered page incl. dynamic text; Pro performance panel with one-click image fix, schema markup without duplicates, site health and clean-up; the AI assistant applies its edits in order (a new FAQ item is added and filled in).
 
 = 6.32.1 =
-* MCP tools for AI connector directories: tool descriptions state only what each tool does; every tool that takes input declares it; list results reach MCP clients as objects; AI image generation is not offered to Claude or ChatGPT connector apps.
+* AI connector tools for connector directories: tool descriptions state only what each tool does; every tool that takes input declares it; list results reach the AI connector clients as objects; AI image generation is not offered to Claude or ChatGPT connector apps.
 
 = 6.32.0 =
-* New (Pro): import pages built with Elementor, Divi (4 and 5), Beaver Builder and WPBakery into blocks, keeping the layout, fonts, colours and images. Each import is a new draft with a report of anything approximated or not converted; the original page is never changed. In wp-admin (Page Builder Sandwich, Import from other builders and Figma), with WP-CLI (`wp pbs importers`), the REST API and the MCP server.
+* New (Pro): import pages built with Elementor, Divi (4 and 5), Beaver Builder and WPBakery into blocks, keeping the layout, fonts, colours and images. Each import is a new draft with a report of anything approximated or not converted; the original page is never changed. In wp-admin (Page Builder Sandwich, Import from other builders and Figma), with WP-CLI (`wp pbs importers`), the REST API and the AI connector server.
 * New (Pro): import a Figma frame by its link, with your own Figma personal access token (stored encrypted): auto layout becomes rows, columns and grids, text keeps its styles, and images are copied into your media library.
 
 = 6.31.0 =
@@ -317,7 +317,7 @@ Every release of page-builder-sandwich, newest first. readme.txt lists the lates
 * Fix: the licensing SDK's Contact Us screen opens instead of failing with an error on a site whose licensing connection was just reset (for example in the first request after the site moved to a new address).
 
 = 6.30.3 =
-* Security: the AI-app sign-in (MCP OAuth) checks a client's metadata address more strictly before fetching it (a public web address only, a limit per address, and a refused address remembered).
+* Security: the AI-app sign-in (OAuth) checks a client's metadata address more strictly before fetching it (a public web address only, a limit per address, and a refused address remembered).
 
 = 6.30.2 =
 * Fix: the WooCommerce sale badge shown by the Product element block now uses the theme's text and background colours, so it is readable (it failed accessibility contrast checks).
@@ -326,7 +326,7 @@ Every release of page-builder-sandwich, newest first. readme.txt lists the lates
 * Fix: the pricing table's "Most popular" badge and the promo bar's accent style pick black or white text to suit the theme's accent colour, so they stay readable on light accents. Fix: the navigation menu no longer jumps on phones as the page loads — it is collapsed from the first paint, and without JavaScript the full menu stays reachable.
 
 = 6.30.0 =
-* AI apps such as Claude and ChatGPT can connect by signing in (OAuth 2.1) — no application password needed; every MCP tool declares whether it is read-only or destructive.
+* AI apps such as Claude and ChatGPT can connect by signing in (OAuth 2.1) — no application password needed; every AI connector tool declares whether it is read-only or destructive.
 
 = 6.29.1 =
 * Every bundled translation is redone with the current Google model: each locale in its own script (Serbian in Cyrillic), in the register its WordPress translation team uses, with the original spacing, placeholders and entities preserved.
@@ -347,7 +347,7 @@ Every release of page-builder-sandwich, newest first. readme.txt lists the lates
 * Pro: theme builder — design your own header, footer, single post, archive, search and 404 templates, for classic and block themes, with display conditions (page, post type, role, device, date and time, URL parameter, referrer, language, cart).
 * Pro: dynamic content — fill any text, image or link from post, author, site or custom fields (ACF, Meta Box, Pods, JetEngine, Toolset) with WordPress's block bindings; a visual query loop with live filters.
 * Pro: WooCommerce builder — design product, shop and category, cart, checkout (compatible with WooCommerce's block checkout), thank-you and My Account pages; product blocks and a mini cart for any page; shop filters for price, sale and stock.
-* AI agents (MCP): 9 new abilities for theme templates, display conditions, dynamic content, query loops and shop blocks.
+* AI agents: 9 new abilities for theme templates, display conditions, dynamic content, query loops and shop blocks.
 
 = 6.26.3 =
 * Fix: the licence-activation fix in the previous release no longer adds a background request handler to the free plugin (it now applies only where the licensing service's own "Activate License" handler exists).
@@ -356,16 +356,16 @@ Every release of page-builder-sandwich, newest first. readme.txt lists the lates
 * Fix: on a site that skipped the connection screen, activating a Pro licence key showed an error (a 500 from the licensing service's bundle check), although the licence had been activated. The bundle check now waits until the site is connected.
 
 = 6.26.1 =
-* Fix: with WooCommerce active, every WP-CLI command (for example `wp option get`) used about 6 MB more memory than before the AI agents (MCP) release, which could push a site over a 128M limit. The site's MCP server now starts only for `wp mcp-adapter` and on web requests; define `ZINN_MCP_DISABLED` in wp-config.php to turn every Zinn® MCP server off.
+* Fix: with WooCommerce active, every WP-CLI command (for example `wp option get`) used about 6 MB more memory than before the AI agents release, which could push a site over a 128M limit. The site's AI connector server now starts only for its own WP-CLI command and on web requests; define `ZINN_AI connector_DISABLED` in wp-config.php to turn every Zinn® AI connector server off.
 
 = 6.26.0 =
-* AI agents (MCP): when the site refuses an action without a written reason, the AI app now gets a readable one (the error, or the HTTP status) instead of "Failed to execute tool".
+* AI agents: when the site refuses an action without a written reason, the AI app now gets a readable one (the error, or the HTTP status) instead of "Failed to execute tool".
 
 = 6.25.0 =
-* Pro: AI assistants (MCP) can list motion settings and animate any block on a page; the Forms screen links the marketing guides.
+* Pro: AI assistants can list motion settings and animate any block on a page; the Forms screen links the marketing guides.
 
 = 6.24.0 =
-* AI agents (MCP) and REST: 115 abilities and the site's own MCP server — pages, sections, every block, block-level edits, kits, design, library, workflow and migration; in Pro, forms, popups, A/B tests, tracking, the cookie banner, bulk page building and AI page writing. On by default for signed-in users with the right permissions; switch in Settings.
+* AI agents and REST: 115 abilities and the site's own AI connector — pages, sections, every block, block-level edits, kits, design, library, workflow and migration; in Pro, forms, popups, A/B tests, tracking, the cookie banner, bulk page building and AI page writing. On by default for signed-in users with the right permissions; switch in Settings.
 
 = 6.23.0 =
 * Security: popups can no longer be read over the WordPress REST API by visitors or subscribers (editors only).

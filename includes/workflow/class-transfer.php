@@ -408,7 +408,7 @@ final class Transfer {
 
 	/**
 	 * Save one imported setting through the validation its own screen uses. A package never
-	 * changes whether the site's MCP server is on.
+	 * changes whether the site allows AI agents.
 	 *
 	 * @param string $name  Option name, already on the allow-list.
 	 * @param mixed  $value Value from the package.

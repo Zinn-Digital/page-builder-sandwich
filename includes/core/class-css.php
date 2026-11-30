@@ -251,7 +251,7 @@ final class Css {
 	 * @param string $css Declarations.
 	 * @return array<int, string>
 	 */
-	private static function split( string $css ): array {
+	public static function split( string $css ): array {
 		$parts = array();
 		$buf   = '';
 		$depth = 0;

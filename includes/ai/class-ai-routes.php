@@ -1,6 +1,6 @@
 <?php
 /**
- * AI inside the builder (P12, free): REST routes, MCP abilities and the editor bundle.
+ * AI inside the builder (P12, free): REST routes and the editor bundle.
  *
  * @package ZinnDigital\PBS
  */
@@ -9,8 +9,10 @@ declare( strict_types = 1 );
 
 namespace ZinnDigital\PBS\Ai;
 
+// dotorg-omit:begin
 use ZinnDigital\PBS\Mcp\Abilities;
 use ZinnDigital\PBS\McpKit\Ability;
+// dotorg-omit:end
 use ZinnDigital\PBS\Rest;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -18,8 +20,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Every free AI feature is one function (Writer, Seo_Writer) reached three ways with the same
- * permission check: the editor (REST), an AI agent (MCP ability) and any REST client.
+ * Every free AI feature is one function (Writer, Seo_Writer) reached with the same permission
+ * check from the editor (REST) and any REST client.
  */
 final class Ai_Routes {
 
@@ -33,7 +35,11 @@ final class Ai_Routes {
 	 */
 	public static function register(): void {
 		add_action( 'rest_api_init', array( self::class, 'routes' ) );
+		// dotorg-omit:begin
+		// Pro reaches the same functions as AI agent (MCP) abilities; Abilities::register() fires
+		// `pbsw_mcp_abilities`, Pro only (wp.org review 2026-11-30, owner ruling).
 		add_action( 'pbsw_mcp_abilities', array( self::class, 'abilities' ) );
+		// dotorg-omit:end
 		add_action( 'enqueue_block_editor_assets', array( self::class, 'enqueue' ) );
 	}
 
@@ -243,6 +249,7 @@ final class Ai_Routes {
 		);
 	}
 
+	// dotorg-omit:begin
 	/**
 	 * The free AI abilities (MCP and `/wp-abilities/v1`).
 	 *
@@ -257,7 +264,7 @@ final class Ai_Routes {
 		Ability::register(
 			'pbsw/ai-write-text',
 			array(
-				'edition'             => 'free',
+				'edition'             => 'pro',
 				'capability'          => 'edit_posts (edit_post when post_id is given); the AI settings\' role and spending rules',
 				'label'               => __( 'Write or rewrite text with AI', 'page-builder-sandwich' ),
 				'description'         => __( 'Writes new text, or improves, shortens, expands, changes the tone of or fixes the grammar of a piece of text, with the site\'s own AI provider. Returns the new text; nothing on the site is changed.', 'page-builder-sandwich' ),
@@ -298,7 +305,7 @@ final class Ai_Routes {
 		Ability::register(
 			'pbsw/ai-generate-section',
 			array(
-				'edition'             => 'free',
+				'edition'             => 'pro',
 				'capability'          => 'edit_posts; edit_post to add it to a page; the AI settings\' role and spending rules',
 				'label'               => __( 'Generate a section with AI', 'page-builder-sandwich' ),
 				'description'         => __( 'Turns a one-sentence description into a ready-designed section (real, editable blocks in the site\'s brand style) with text written for it. Returns the block markup, and adds it to the start or end of a page when a post_id is given (a revision keeps what was there before).', 'page-builder-sandwich' ),
@@ -330,7 +337,7 @@ final class Ai_Routes {
 		Ability::register(
 			'pbsw/ai-suggest-seo-meta',
 			array(
-				'edition'             => 'free',
+				'edition'             => 'pro',
 				'capability'          => 'edit_post on the page; the AI settings\' role and spending rules',
 				'label'               => __( 'Suggest an SEO title and description with AI', 'page-builder-sandwich' ),
 				'description'         => __( 'Reads a page and suggests a meta title (up to 60 characters) and meta description (up to 155), optionally around a focus keyword. Nothing is saved.', 'page-builder-sandwich' ),
@@ -356,7 +363,7 @@ final class Ai_Routes {
 		Ability::register(
 			'pbsw/ai-save-seo-meta',
 			array(
-				'edition'             => 'free',
+				'edition'             => 'pro',
 				'capability'          => 'edit_post on the page',
 				'label'               => __( 'Save an SEO title and description', 'page-builder-sandwich' ),
 				'description'         => __( 'Saves a meta title and description into the SEO plugin the site uses (Yoast SEO, Rank Math, SEOPress or All in One SEO) and says which ones were written.', 'page-builder-sandwich' ),
@@ -389,7 +396,7 @@ final class Ai_Routes {
 		Ability::register(
 			'pbsw/ai-write-alt-text',
 			array(
-				'edition'             => 'free',
+				'edition'             => 'pro',
 				'capability'          => 'upload_files and edit_post on the image or page; the AI settings\' role and spending rules',
 				'label'               => __( 'Write image alt text with AI', 'page-builder-sandwich' ),
 				'description'         => __( 'Looks at images and saves alt text for them: one image (attachment_id), or every image on a page that has none (post_id). At most 20 images per call; the answer says how many remain.', 'page-builder-sandwich' ),
@@ -416,7 +423,7 @@ final class Ai_Routes {
 		Ability::register(
 			'pbsw/ai-undo',
 			array(
-				'edition'             => 'free',
+				'edition'             => 'pro',
 				'capability'          => 'edit_post on the page',
 				'label'               => __( 'Undo an AI change', 'page-builder-sandwich' ),
 				'description'         => __( 'Puts a page back the way it was before an AI change, from the undo_revision that change returned.', 'page-builder-sandwich' ),
@@ -440,6 +447,7 @@ final class Ai_Routes {
 			)
 		);
 	}
+	// dotorg-omit:end
 
 	/**
 	 * The editor bundle: the AI menu on text blocks and the AI sidebar (block editor and Studio).

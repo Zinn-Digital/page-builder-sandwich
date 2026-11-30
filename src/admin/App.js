@@ -18,7 +18,6 @@ import Breakpoints from './Breakpoints';
 import Debug from './Debug';
 import DropWrap from './DropWrap';
 import LegacyContent from './LegacyContent';
-import McpPanel from '../mcp-kit/McpPanel';
 import { isValidPrefix } from './prefix';
 
 /**
@@ -132,7 +131,6 @@ export default function App( { data } ) {
 						onSaved={ setSettings }
 					/>
 				) }
-				{ settings && <McpPanel path={ data.restPath } /> }
 				{ settings && <AgentReady report={ data.agentReady } /> }
 				{ settings && data.breakpointsPath && (
 					<Breakpoints path={ data.breakpointsPath } />

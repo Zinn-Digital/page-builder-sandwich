@@ -3,7 +3,7 @@
  * The public PHP API for add-ons (P16, pbs-dev1). Call these on `init` (or later), from your own
  * plugin, after checking `function_exists( 'pbsw_register_block' )`.
  *
- * Reference: https://zinndigital.com/wordpress-plugins/page-builder-sandwich/mcp-api (generated
+ * Reference: https://zinndigital.com/wordpress-plugins/page-builder-sandwich (generated
  * from these docblocks) and docs/plugins-overhaul/pbs-developer.md. A worked example add-on:
  * https://github.com/Zinn-Digital/pbs-starter-addon.
  *

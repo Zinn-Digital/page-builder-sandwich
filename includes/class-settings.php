@@ -50,10 +50,7 @@ final class Settings {
 	/**
 	 * The stored settings merged over the defaults.
 	 *
-	 * `mcp` (default on, owner 2026-09-30): signed-in users with the right capability may drive the
-	 * plugin through AI agents (MCP) and the abilities REST API. Off, neither is registered.
-	 *
-	 * @return array{prefix: string, mcp: bool}
+	 * @return array<string, mixed>
 	 */
 	public static function get(): array {
 		$stored = get_option( self::OPTION, array() );
@@ -68,7 +65,12 @@ final class Settings {
 
 		return array(
 			'prefix' => $prefix,
+			// dotorg-omit:begin
+			// `mcp` (default on, owner 2026-09-30; Pro only since the wp.org review of 2026-11-30):
+			// signed-in users with the right capability may drive the plugin through AI agents (MCP)
+			// and the abilities REST API. Off, neither is registered. Not in the WordPress.org build.
 			'mcp'    => ! array_key_exists( 'mcp', $stored ) || true === $stored['mcp'],
+			// dotorg-omit:end
 		);
 	}
 
@@ -108,9 +110,11 @@ final class Settings {
 				update_option( self::DROP_WRAP_OPTION, $wrap, false );
 			}
 		}
+		// dotorg-omit:begin
 		if ( array_key_exists( 'mcp', $input ) ) {
 			$current['mcp'] = (bool) $input['mcp'];
 		}
+		// dotorg-omit:end
 
 		if ( self::get() !== $current ) {
 			update_option( self::OPTION, $current, true );

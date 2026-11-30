@@ -19,14 +19,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  * plugins): WP-CLI loads WordPress under PHP's own `memory_limit` (128 MB on our hosting) and lifts
  * it only AFTER `wp-settings.php` has finished (WP_CLI\Runner::load_wordpress). `wp eval` needed
  * 126 MB, so one more plugin or one WooCommerce update would break every WP-CLI command and the
- * stdio MCP server — how the platform drives every hosted site. This plugin's full start was about
+ * platform's own commands — how it drives every hosted site. This plugin's full start was about
  * 14 MB of that window (372 files) and WP-CLI never needs it while WordPress loads.
  *
  * So under WP-CLI the start runs on WP-CLI's `after_wp_load` — after the limit is lifted, before
  * the command is looked up — and then REPLAYS, for the callbacks the start added, every WordPress
  * action that already fired while it loaded (`plugins_loaded`, `init`, `wp_loaded` …, see REPLAY),
  * in WordPress's order and by priority. The command itself (an eval, a cron event, an Action
- * Scheduler action, an MCP tool) runs after that, so every hook is in place. The front end,
+ * Scheduler action, an agent tool) runs after that, so every hook is in place. The front end,
  * wp-admin, REST and wp-cron.php start exactly as before.
  *
  * ⭐ Every Zinn plugin that starts this way (Page Builder Sandwich, Tranzly, Zinn® Chat) puts its

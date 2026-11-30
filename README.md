@@ -1,6 +1,6 @@
 # Page Builder Sandwich
 
-Build pages from 47 blocks, section by section, in the block editor or Sandwich Studio, with clean front-end HTML and no builder wrappers.
+Visual page builder for the block editor, with 44 free blocks, website kits, AI writing on your own key and clean, fast HTML.
 
 Built and maintained by **Neil Lock — CEO, Zinn Digital® Ltd** — https://zinndigital.com
 
@@ -15,7 +15,7 @@ Both are the same file. The download page is the canonical one: it is served fro
 
 | | |
 |---|---|
-| Version | `6.37.21` |
+| Version | `6.37.22` |
 | Requires WordPress | 6.8 or later |
 | Tested up to | WordPress **7.1** |
 | Requires PHP | 8.2 or later |

@@ -10,7 +10,6 @@ declare( strict_types = 1 );
 namespace ZinnDigital\PBS\Mcp;
 
 use ZinnDigital\PBS\Cloud\Kits;
-use ZinnDigital\PBS\Cloud\Patterns;
 use ZinnDigital\PBS\McpKit\Ability;
 use ZinnDigital\PBS\McpKit\Rest_Bridge;
 use ZinnDigital\PBS\McpKit\Server;
@@ -92,7 +91,7 @@ final class Abilities {
 		Ability::register(
 			'pbsw/list-pages',
 			array(
-				'edition'             => 'free',
+				'edition'             => 'pro',
 				'capability'          => 'edit_pages; only pages the user can edit are listed',
 				'label'               => __( 'List pages', 'page-builder-sandwich' ),
 				'description'         => __( 'Lists the pages you can edit, newest first, with an optional search.', 'page-builder-sandwich' ),
@@ -144,7 +143,7 @@ final class Abilities {
 		Ability::register(
 			'pbsw/get-page',
 			array(
-				'edition'             => 'free',
+				'edition'             => 'pro',
 				'capability'          => 'edit_post on that page',
 				'label'               => __( 'Read a page', 'page-builder-sandwich' ),
 				'description'         => __( 'Returns a page\'s title, status, links and block content, and the sections (top-level blocks) it is made of.', 'page-builder-sandwich' ),
@@ -163,7 +162,7 @@ final class Abilities {
 		Ability::register(
 			'pbsw/create-page',
 			array(
-				'edition'             => 'free',
+				'edition'             => 'pro',
 				'capability'          => 'edit_pages; publish_pages to publish or make private',
 				'label'               => __( 'Create a page', 'page-builder-sandwich' ),
 				'description'         => __( 'Creates a page from library sections and/or block content. A new page is a draft unless another status is asked for.', 'page-builder-sandwich' ),
@@ -179,7 +178,7 @@ final class Abilities {
 		Ability::register(
 			'pbsw/update-page',
 			array(
-				'edition'             => 'free',
+				'edition'             => 'pro',
 				'capability'          => 'edit_post on that page; publish_pages to publish or make private',
 				'label'               => __( 'Update a page', 'page-builder-sandwich' ),
 				'description'         => __( 'Changes a page\'s title, status or block content. Content you send replaces the page\'s content.', 'page-builder-sandwich' ),
@@ -198,7 +197,7 @@ final class Abilities {
 		Ability::register(
 			'pbsw/list-sections',
 			array(
-				'edition'             => 'free',
+				'edition'             => 'pro',
 				'capability'          => 'edit_pages',
 				'label'               => __( 'List sections', 'page-builder-sandwich' ),
 				'description'         => __( 'Lists the ready-made sections (hero, features, FAQ, testimonials, call to action and more) that can be added to a page.', 'page-builder-sandwich' ),
@@ -244,7 +243,7 @@ final class Abilities {
 		Ability::register(
 			'pbsw/add-section',
 			array(
-				'edition'             => 'free',
+				'edition'             => 'pro',
 				'capability'          => 'edit_post on that page',
 				'label'               => __( 'Add a section to a page', 'page-builder-sandwich' ),
 				'description'         => __( 'Adds a ready-made section to a page: at the start, at the end, or after the section at a given position.', 'page-builder-sandwich' ),
@@ -281,7 +280,7 @@ final class Abilities {
 		Ability::register(
 			'pbsw/list-kits',
 			array(
-				'edition'             => 'free',
+				'edition'             => 'pro',
 				'capability'          => 'edit_pages and publish_pages',
 				'label'               => __( 'List website kits', 'page-builder-sandwich' ),
 				'description'         => __( 'Lists the website kits (a set of ready-made pages for one kind of business) this site can import.', 'page-builder-sandwich' ),
@@ -309,7 +308,7 @@ final class Abilities {
 		Ability::register(
 			'pbsw/apply-kit',
 			array(
-				'edition'             => 'free',
+				'edition'             => 'pro',
 				'capability'          => 'edit_pages and publish_pages; manage_options to set the home page; edit_theme_options to create a menu',
 				'label'               => __( 'Import a website kit', 'page-builder-sandwich' ),
 				'description'         => __( 'Imports a website kit\'s pages (all of them, or the ones named), optionally publishing them, setting the home page and adding them to a menu. Importing again updates the same pages.', 'page-builder-sandwich' ),
@@ -353,7 +352,7 @@ final class Abilities {
 		Ability::register(
 			'pbsw/list-blocks',
 			array(
-				'edition'             => 'free',
+				'edition'             => 'pro',
 				'capability'          => 'edit_posts',
 				'label'               => __( 'List the builder blocks', 'page-builder-sandwich' ),
 				'description'         => __( 'Lists every Page Builder Sandwich block this site can use: name, title, category and description.', 'page-builder-sandwich' ),
@@ -378,7 +377,7 @@ final class Abilities {
 		Ability::register(
 			'pbsw/get-block',
 			array(
-				'edition'             => 'free',
+				'edition'             => 'pro',
 				'capability'          => 'edit_posts',
 				'label'               => __( 'Describe a builder block', 'page-builder-sandwich' ),
 				'description'         => __( 'Returns one block\'s settings (attributes with their types, choices and defaults), what it supports, which blocks it may contain, and a ready-to-use example in block markup.', 'page-builder-sandwich' ),
@@ -417,7 +416,7 @@ final class Abilities {
 		Ability::register(
 			'pbsw/update-block',
 			array(
-				'edition'             => 'free',
+				'edition'             => 'pro',
 				'capability'          => 'edit_post on that page',
 				'label'               => __( 'Change one block\'s settings', 'page-builder-sandwich' ),
 				'description'         => __( 'Changes the settings (attributes) of one block inside a page, found by its path; attributes you send are merged over the current ones. Works on blocks the site renders from their settings; a block whose HTML is saved in the page is changed by replacing the page\'s markup.', 'page-builder-sandwich' ),
@@ -448,7 +447,7 @@ final class Abilities {
 		Ability::register(
 			'pbsw/remove-block',
 			array(
-				'edition'             => 'free',
+				'edition'             => 'pro',
 				'capability'          => 'edit_post on that page',
 				'label'               => __( 'Remove a block from a page', 'page-builder-sandwich' ),
 				'description'         => __( 'Removes one block (a whole section, or a block inside one) from a page, found by its path. The page\'s previous version stays in its revisions.', 'page-builder-sandwich' ),
@@ -475,7 +474,7 @@ final class Abilities {
 		Ability::register(
 			'pbsw/move-section',
 			array(
-				'edition'             => 'free',
+				'edition'             => 'pro',
 				'capability'          => 'edit_post on that page',
 				'label'               => __( 'Move a section', 'page-builder-sandwich' ),
 				'description'         => __( 'Moves a section of a page from one position to another (0-based, in the order the page lists them).', 'page-builder-sandwich' ),
@@ -509,7 +508,7 @@ final class Abilities {
 		Ability::register(
 			'pbsw/duplicate-page',
 			array(
-				'edition'             => 'free',
+				'edition'             => 'pro',
 				'capability'          => 'edit_post on the page and edit_pages',
 				'label'               => __( 'Duplicate a page', 'page-builder-sandwich' ),
 				'description'         => __( 'Copies a page (its title, content and template) into a new draft.', 'page-builder-sandwich' ),
@@ -536,7 +535,7 @@ final class Abilities {
 		Ability::register(
 			'pbsw/delete-page',
 			array(
-				'edition'             => 'free',
+				'edition'             => 'pro',
 				'capability'          => 'delete_post on that page',
 				'label'               => __( 'Move a page to the trash', 'page-builder-sandwich' ),
 				'description'         => __( 'Moves a page to the trash. It can be restored from Pages, Trash for 30 days.', 'page-builder-sandwich' ),
@@ -552,7 +551,7 @@ final class Abilities {
 		Ability::register(
 			'pbsw/build-landing-page',
 			array(
-				'edition'             => 'free',
+				'edition'             => 'pro',
 				'capability'          => 'edit_pages',
 				'mcp_type'            => 'prompt',
 				'label'               => __( 'Build a landing page', 'page-builder-sandwich' ),
@@ -1225,15 +1224,7 @@ final class Abilities {
 	 * @return array<string, array<string, mixed>>
 	 */
 	public static function sections(): array {
-		$out = array();
-		foreach ( \WP_Block_Patterns_Registry::get_instance()->get_all_registered() as $pattern ) {
-			if ( in_array( Patterns::CATEGORY, (array) ( $pattern['categories'] ?? array() ), true ) ) {
-				$out[ (string) $pattern['name'] ] = $pattern;
-			}
-		}
-		ksort( $out );
-
-		return $out;
+		return \ZinnDigital\PBS\Ai\Writer::sections();
 	}
 
 	/**
