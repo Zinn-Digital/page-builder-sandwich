@@ -7,7 +7,7 @@ Tags: page builder, blocks, footprint, clean html
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 6.37.20
+Stable tag: 6.37.21
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -215,6 +215,9 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 == Changelog ==
 
+= 6.37.21 =
+* Dependency security update (Renovate).
+
 = 6.37.20 =
 * Dependency security update (Renovate).
 
@@ -241,9 +244,6 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 = 6.37.12 =
 * WP-CLI commands now use the plugin's four-letter prefix: `wp pbsw export`, `wp pbsw import`, `wp pbsw migrate` (Pro: `wp pbsw replace`, `wp pbsw importers`).
-* Dependency security update (Renovate).
-
-= 6.37.11 =
 * Dependency security update (Renovate).
 
 The full history of every release is in changelog.txt, in the plugin's folder.

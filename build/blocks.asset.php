@@ -15,5 +15,5 @@
 		'wp-rich-text',
 		'wp-server-side-render'
 	),
-	'version' => '5e25ab97fa0d5bf6eccf'
+	'version' => '5eeec1f6bce67ac82940'
 );
