@@ -7,7 +7,7 @@ Tags: page builder, website builder, blocks, landing page, ai
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 6.37.22
+Stable tag: 6.37.23
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -218,6 +218,9 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 == Changelog ==
 
+= 6.37.23 =
+* Shorter plugin description and coding-standards tidy-up in the legacy script loader. No change to how pages look or work.
+
 = 6.37.22 =
 * Legacy maps and background videos load only when a visitor clicks "Show map" or "Play background video".
 * Legacy custom CSS is read-only and sanitised.
@@ -246,12 +249,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 = 6.37.14 =
 * WordPress.org review fixes and a shared admin kit update (diagnostics and promotions panels).
-
-= 6.37.13 =
-* WordPress.org review fixes: page styles and unfiltered HTML are only saved for users allowed to post them, old pages are converted in the background as the user who asked and wait for an administrator when they need one, stored AI keys are sealed with a random key for each site, the WordPress.org version no longer carries the AI connector sign-in or any Pro code, and the Tajik and Somali translations are corrected.
-
-= 6.37.12 =
-* WP-CLI commands now use the plugin's four-letter prefix: `wp pbsw export`, `wp pbsw import`, `wp pbsw migrate` (Pro: `wp pbsw replace`, `wp pbsw importers`).
-* Dependency security update (Renovate).
 
 The full history of every release is in changelog.txt, in the plugin's folder.
