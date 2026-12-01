@@ -15,19 +15,19 @@ Visual page builder for the block editor, with 44 free blocks, website kits, AI 
 
 == Description ==
 
-Page Builder Sandwich is a visual page builder for the WordPress block editor: build pages section by section from 44 blocks and ready-made website kits, with clean HTML and no builder wrappers. Work in the block editor or in Sandwich Studio, its full-screen editor; each page loads only the styles it uses.
+Page Builder Sandwich is a visual page builder for the WordPress block editor: 44 blocks and ready-made website kits, clean HTML with no builder wrappers, and Sandwich Studio, its full-screen editor. Each page loads only the styles it uses.
 
 = Free features =
 
-* **44 free blocks:** layout, content (accordion, tabs, steps, modal), marketing (call to action, testimonial, a Form block for Contact Form 7, WPForms or Fluent Forms), media (map, booking calendar, QR code) and site blocks, including a navigation menu with an adjustable mobile menu.
+* **44 free blocks:** layout, content, marketing (including a Form block for Contact Form 7, WPForms or Fluent Forms), media (map, booking calendar, QR code) and site blocks, including a navigation menu.
 * **Sandwich Studio:** a full-screen editor with a command palette and an accessibility checker.
 * **Website kits and section patterns** to start a page or a whole site.
 * **Site design:** global styles synced with `theme.json`.
-* **Footprint-free front end:** short neutral class names (`zd` by default), no generator tags, only the styles each page uses.
-* **AI writing with your own key:** write and rewrite text, a section from a sentence, SEO titles and descriptions, and image alt text, with OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek, OpenRouter or a model you run yourself (Settings → AI providers).
-* **SEO plugins see the real page:** Yoast SEO, Rank Math, SEOPress and All in One SEO analyse the page as visitors see it.
+* **Footprint-free front end:** short neutral class names (`zd` by default) and no generator tags.
+* **AI writing with your own key:** text, sections, SEO titles and descriptions and image alt text, with OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek, OpenRouter or a model you run yourself.
+* **SEO plugins see the real page:** Yoast SEO, Rank Math, SEOPress and All in One SEO.
 * **Import and export** of templates, patterns, site design and settings (also `wp pbsw export` / `wp pbsw import`).
-* **Older pages** convert to blocks in the background, with a backup and undo per page.
+* **Older pages** convert to blocks in the background, with undo per page.
 
 Every free feature works without an account or a licence.
 
@@ -35,11 +35,11 @@ Every free feature works without an account or a licence.
 
 Pro is a separate plugin, sold at https://pagebuildersandwich.com/pricing/. It adds:
 
-* **AI-ready: connect Claude, ChatGPT, Cursor and other AI apps (Pro)**, so the AI app you already use can build and edit pages, sections and blocks on your site.
-* **An AI assistant** that edits the page with real blocks (one click undoes it), a website from a description, designs from a screenshot or link, images, a CSS helper and accessibility fixes.
-* **Pro blocks and navigation:** mega menus, menu icons and badges, and a header that sticks, shrinks or hides on scroll.
-* **Cloud library, roles and client mode,** a maintenance page, and find and replace across all pages with undo.
-* **Performance and SEO:** a performance score with one-click image fixes, schema markup without duplicates, and site health and clean-up.
+* **AI-ready: connect Claude, ChatGPT, Cursor and other AI apps (Pro)**, so your AI app can build and edit pages, sections and blocks on your site.
+* **An AI assistant** that edits with real blocks (one-click undo), builds a website from a description or a design from a screenshot or link, plus images, a CSS helper and accessibility fixes.
+* **Pro blocks and navigation:** mega menus, menu icons and badges, and a sticky, shrinking or hiding header.
+* **Cloud library, roles and client mode,** a maintenance page, and site-wide find and replace with undo.
+* **Performance and SEO:** a performance score with one-click image fixes, schema markup and site clean-up.
 * **Agency:** white label, client review and templates shared across a multisite network.
 
 == External services ==
@@ -151,7 +151,7 @@ Reviews block (Pro, only if you set it up under Appearance → Site design → R
 
 * Google Places API (New): Google's terms forbid storing its reviews, so when a visitor views a page whose Reviews block shows Google, their browser asks your site, which requests `https://places.googleapis.com/v1/places/<your place ID>` with your own API key (sent in a header). Each such view is one request on your key, billed by Google, sending the place ID, your key and the site language; nothing about the visitor. The plugin stores only the place ID. Terms: https://cloud.google.com/maps-platform/terms and https://cloud.google.com/maps-platform/terms/maps-service-terms, privacy policy: https://policies.google.com/privacy
 
-Age gate and responsible gambling notice (Pro). Both use the visitor's country when your host or CDN puts it in the request (for example Cloudflare's `CF-IPCountry` header); the plugin never looks a country up or sends anything to learn it. The age gate remembers the visitor's answer in a cookie on your own site. The notice can link to a national help service (for example GambleAware in the UK), chosen by the visitor's country and your site's language; those are links only, opened by the visitor.
+Age gate and responsible gambling notice (Pro). Both read the visitor's country only from a request header your host or CDN adds (for example Cloudflare's `CF-IPCountry`); nothing is looked up or sent to learn it. The age gate keeps the visitor's answer in a cookie on your site. The notice's help-service links (for example GambleAware in the UK) are plain links, opened by the visitor.
 
 Adobe Fonts (Pro, off unless you connect it). If you enter an Adobe Fonts kit id under Appearance → Site design → Custom fonts, the plugin requests `https://typekit.com/api/v1/json/kits/<kit id>/published` once when you save it, to read the kit's font names (the request carries only the kit id). From then on your pages, and the editor, load the kit's stylesheet from `https://use.typekit.net/<kit id>.css`, and your visitors' browsers download the fonts from Adobe. Remove the kit id to stop it.
 
@@ -168,7 +168,7 @@ Newsletter signups (Pro, only if you set one up). A Newsletter signup block, or 
 * Mailchimp: terms https://mailchimp.com/legal/terms/, privacy policy https://www.intuit.com/privacy/statement/
 * AWeber: terms https://www.aweber.com/service-agreement.htm, privacy policy https://www.aweber.com/privacy.htm
 
-Share buttons (Pro). The Share bar and Click to share quote blocks are plain links that open the chosen network's own share page (Facebook, X, LinkedIn, WhatsApp, Telegram, Reddit, Pinterest, Bluesky or Threads) with the page's address and title filled in. Nothing is loaded from those networks when a page is viewed; the network is contacted only if a visitor clicks the link, and then by the visitor's browser, under that network's terms and privacy policy.
+Share buttons (Pro). The Share bar and Click to share quote blocks are plain links to each network's share page (Facebook, X, LinkedIn, WhatsApp, Telegram, Reddit, Pinterest, Bluesky or Threads). Nothing loads from those networks when a page is viewed; only a visitor who clicks a link contacts that network.
 
 Forms (Pro). A submission goes only where that form's settings say, sent from your server: your site's mail, your database, an https webhook you enter (the fields as JSON), or one mailing list. For a list, the visitor's email (and name) is sent with the API key you saved, stored encrypted and never sent to Zinn Digital®, to Mailchimp (`https://<dc>.api.mailchimp.com`), Brevo (`https://api.brevo.com`), MailerLite (`https://connect.mailerlite.com`), Kit (`https://api.kit.com`) or ActiveCampaign (`https://<account>.api-us1.com`). Terms and privacy: https://mailchimp.com/legal/, https://www.brevo.com/legal/, https://www.mailerlite.com/legal/, https://kit.com/terms, https://www.activecampaign.com/legal/.
 

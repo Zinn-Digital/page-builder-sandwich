@@ -177,12 +177,12 @@ final class Legacy_Script {
 		$theme = function_exists( 'wp_get_theme' ) ? (string) wp_get_theme()->get( 'Name' ) : '';
 
 		return array(
-			'theme'      => sanitize_html_class( str_replace( ' ', '-', strtolower( $theme ) ) ),
-			'mapTitle'   => __( 'Map', 'page-builder-sandwich' ),
-			'mapLoad'    => __( 'Show map', 'page-builder-sandwich' ),
-			'mapNotice'  => __( 'The map is loaded from Google Maps, which receives your IP address.', 'page-builder-sandwich' ),
-			'videoTitle' => __( 'Background video', 'page-builder-sandwich' ),
-			'videoPlay'  => __( 'Play background video', 'page-builder-sandwich' ),
+			'theme'       => sanitize_html_class( str_replace( ' ', '-', strtolower( $theme ) ) ),
+			'mapTitle'    => __( 'Map', 'page-builder-sandwich' ),
+			'mapLoad'     => __( 'Show map', 'page-builder-sandwich' ),
+			'mapNotice'   => __( 'The map is loaded from Google Maps, which receives your IP address.', 'page-builder-sandwich' ),
+			'videoTitle'  => __( 'Background video', 'page-builder-sandwich' ),
+			'videoPlay'   => __( 'Play background video', 'page-builder-sandwich' ),
 			'videoNotice' => __( 'The video is loaded from YouTube or Vimeo, which receives your IP address.', 'page-builder-sandwich' ),
 		);
 	}
