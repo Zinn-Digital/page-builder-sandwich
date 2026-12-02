@@ -7,7 +7,7 @@ Tags: page builder, website builder, blocks, landing page, ai
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 6.37.23
+Stable tag: 6.37.24
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -218,6 +218,9 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 == Changelog ==
 
+= 6.37.24 =
+* Translations: interface translations refreshed (brand names kept as written).
+
 = 6.37.23 =
 * Shorter plugin description and coding-standards tidy-up in the legacy script loader. No change to how pages look or work.
 
@@ -246,8 +249,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 = 6.37.15 =
 * An AI provider key saved by an older version is re-sealed from the admin screens only, never during a visitor's request; small admin screen fixes.
-
-= 6.37.14 =
-* WordPress.org review fixes and a shared admin kit update (diagnostics and promotions panels).
 
 The full history of every release is in changelog.txt, in the plugin's folder.
