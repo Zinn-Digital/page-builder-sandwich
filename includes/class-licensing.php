@@ -19,6 +19,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class Licensing {
 
 	/**
+	 * The plugin's own pricing page (upgrade and trial, with checkout), used when no SDK is loaded.
+	 */
+	public const PRICING_URL = 'https://pagebuildersandwich.com/pricing/';
+
+	/**
 	 * Is the premium layer running?
 	 *
 	 * WordPress.org guideline 5: this plugin has no licence check and every feature in it works
@@ -44,12 +49,19 @@ final class Licensing {
 	 * @return string|null
 	 */
 	public static function upgrade_url(): ?string {
-		if ( ! function_exists( 'pbsw_fs' ) || self::can_use_premium() ) {
+		if ( self::can_use_premium() ) {
 			return null;
 		}
-		$url = (string) pbsw_fs()->get_upgrade_url();
+		// dotorg-omit:begin
+		if ( function_exists( 'pbsw_fs' ) ) {
+			$url = (string) pbsw_fs()->get_upgrade_url();
 
-		return '' === $url ? null : $url;
+			return '' === $url ? null : $url;
+		}
+		// dotorg-omit:end
+
+		// No licensing SDK (the WordPress.org build): the plugin's own pricing page, where checkout runs.
+		return self::PRICING_URL;
 	}
 
 	/**
@@ -68,6 +80,7 @@ final class Licensing {
 			'enabled'    => false,
 			'accountUrl' => '',
 		);
+		// dotorg-omit:begin
 		if ( ! function_exists( 'pbsw_fs' ) ) {
 			return $state;
 		}
@@ -81,6 +94,7 @@ final class Licensing {
 			$site             = $fs->get_site();
 			$state['enabled'] = is_object( $site ) && method_exists( $site, 'is_beta' ) && $site->is_beta();
 		}
+		// dotorg-omit:end
 
 		return $state;
 	}

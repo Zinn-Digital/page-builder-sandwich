@@ -44,9 +44,6 @@ final class Perf {
 		Lcp::register();
 		Fonts::register();
 		Cache_Purge::register();
-		if ( function_exists( 'pbsw_fs' ) ) {
-			pbsw_fs()->add_action( 'after_uninstall', array( self::class, 'uninstall' ) );
-		}
 	}
 
 	/**

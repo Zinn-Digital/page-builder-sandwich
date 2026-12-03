@@ -106,7 +106,7 @@ final class Forms {
 			array(
 				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => array( self::class, 'rest_list' ),
-				'permission_callback' => static fn(): bool => current_user_can( 'edit_posts' ),
+				'permission_callback' => static fn(): bool => current_user_can( 'manage_options' ),
 			)
 		);
 	}

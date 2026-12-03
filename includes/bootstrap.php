@@ -24,6 +24,9 @@ require_once __DIR__ . '/class-cli-start.php';
 // read, however late it starts: an add-on may call it on `plugins_loaded` or `init`.
 require_once __DIR__ . '/dev/api.php';
 
+// The licensing SDK ships in the Pro package only; the WordPress.org build has none.
+// dotorg-omit:begin
+
 /*
  * The licensing SDK's screens show THIS icon (the WordPress.org one, wp/dotorg-assets/page-builder-sandwich).
  * Without a local icon the SDK downloads one from the licensing service on a local install, before
@@ -33,6 +36,7 @@ pbsw_fs()->add_filter( 'plugin_icon', static fn(): string => PBSW_DIR . 'assets/
 
 // The SDK would otherwise show a site-wide trial notice on the free package (guideline 11).
 pbsw_fs()->add_filter( 'show_trial', '__return_false' );
+// dotorg-omit:end
 
 // ⭐ Anything that must run WHILE WordPress loads even when the start is deferred goes above
 // this line; the rest is in start.php.
@@ -43,16 +47,15 @@ pbsw_fs()->add_filter( 'show_trial', '__return_false' );
 );
 
 /**
- * Uninstall cleanup, run by the licensing SDK's `after_uninstall` action.
- *
- * ⛔ There is no uninstall.php: Freemius refuses an upload that contains one (HTTP 400
- * `uninstall_script`), because WordPress runs that file INSTEAD of the SDK's own uninstall hook.
- * The WordPress.org zip ships the same SDK (vendor/freemius), which registers its uninstall hook
- * when the plugin is deactivated (Freemius::_deactivate_plugin_hook), so this runs there too.
+ * Uninstall cleanup. The Pro package runs it from its licensing SDK's `after_uninstall` action
+ * (that service refuses an upload containing an uninstall.php); the WordPress.org build, which has
+ * no licensing SDK, registers it with register_uninstall_hook() on activation (Plugin::activate()).
  *
  * @return void
  */
 function pbsw_uninstall(): void {
+	\ZinnDigital\PBS\Migrate\Batch::uninstall();
+	\ZinnDigital\PBS\Assets\Perf\Perf::uninstall();
 	// Leaves the shared AI keys alone while another plugin that uses them is still installed.
 	\ZinnDigital\PBS\AiCore\Core::uninstall( 'page-builder-sandwich' );
 	\ZinnDigital\PBS\Assets::remove_all();

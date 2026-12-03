@@ -7,7 +7,7 @@ Tags: page builder, website builder, blocks, landing page, ai
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 6.37.25
+Stable tag: 6.37.26
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -48,13 +48,7 @@ Pro is a separate plugin, sold at https://pagebuildersandwich.com/pricing/. It a
 
 Off by default: nothing is contacted until an administrator presses "Switch on the kit library" under Templates & kits (it can be switched off). Once on, opening the screen or importing a kit requests `https://api.zinndigital.com/v1/pbs-library/kits/` with the site's language and the plugin name; the site address, version and content are not sent. Pro, only when a design is saved, inserted or managed: `/v1/pbs-library/sessions`, `/v1/pbs-library/team-sessions`, `/v1/pbs-library/items/`, `/v1/pbs-library/images/`, `/v1/pbs-library/account`, `/v1/pbs-library/teams/` (same host), sending the design, its resized images, its name and the site address; the licence key is never sent. With your own R2/S3 bucket nothing is sent to Zinn Digital®. Terms: https://zinndigital.com/legal/terms · Privacy policy: https://zinndigital.com/legal/privacy
 
-The plugin bundles the Freemius SDK, which handles licences and updates for the Pro edition and, only if you agree, product usage data.
-
-Nothing is sent until you opt in on the screen shown after activation, or activate a licence; then the SDK sends your site's URL, WordPress, PHP and plugin versions, language, and the administrator's name and email address to Freemius, and checks it periodically for licence status and updates. Before connecting it requests `https://api.freemius.com/v1/ping.json` to check the service is reachable, sending nothing about your site. You can opt out at any time from the plugin's Account page.
-
-* Service: https://freemius.com
-* Terms: https://freemius.com/terms/
-* Privacy policy: https://freemius.com/privacy/
+The plugin contacts no licensing or usage-tracking service. Its upgrade links only open the Pro pricing page, https://pagebuildersandwich.com/pricing/, in your browser when you click one.
 
 Google Fonts are hosted on your own site. Only when an administrator adds a font (in wp-admin or with `wp pbsw fonts download`) does the plugin download its stylesheet from `https://fonts.googleapis.com` and its files from `https://fonts.gstatic.com`, sending nothing about your site or visitors. Visitors load the fonts from your site; Google is never contacted when a page is viewed.
 
@@ -127,13 +121,17 @@ The plugin's Get help screen can send a support request to Zinn Digital®, the p
 
 These services are used only by the Pro edition. Its code is not part of the free plugin from WordPress.org, so the free plugin never contacts them.
 
+= Licensing (Pro) =
+
+The Pro edition bundles the Freemius SDK for its licence, updates and trial. It contacts https://api.freemius.com only after you opt in or activate a licence. Terms: https://freemius.com/terms/ · Privacy policy: https://freemius.com/privacy/
+
 = AI apps you connect (Pro) =
 
 Only when an AI app such as Claude or ChatGPT starts connecting to the site does the site fetch that app's public OAuth client metadata from the address the app gives (Claude and ChatGPT each publish one, for example `https://chatgpt.com/oauth/client.json`). No site content is sent. Anthropic's and OpenAI's terms and privacy policies are listed under the AI features above.
 
 = Zinn Digital® hosting-customer discount (only on sites Zinn Digital® hosts) =
 
-On a site hosted by Zinn Digital®, administrators see a card offering a personal Pro discount code. Only when an administrator presses its button does the site send one request to `https://api.zinndigital.com/v1/wp/pro-discount/<site id>`, with the plugin's slug, the word `issue` and the administrator's language, signed with the site's own key. It reuses only the host and site id of the address the platform writes into wp-config.php (ending `/v1/wp/plugin-update/<site id>`) and sends nothing there. No other site shows the card. The answer is the code and a Freemius checkout link, which the browser then opens. Terms: https://zinndigital.com/legal/terms · Privacy policy: https://zinndigital.com/legal/privacy
+On a site hosted by Zinn Digital®, administrators see a card offering a personal Pro discount code. Only when an administrator presses its button does the site send one request to `https://api.zinndigital.com/v1/wp/pro-discount/<site id>`, with the plugin's slug, the word `issue` and the administrator's language, signed with the site's own key. It reuses only the host and site id of the address the platform writes into wp-config.php (ending `/v1/wp/plugin-update/<site id>`) and sends nothing there. No other site shows the card. The answer is the code and a checkout link, which the browser then opens. Terms: https://zinndigital.com/legal/terms · Privacy policy: https://zinndigital.com/legal/privacy
 
 Figma import (Pro): only when an administrator connects their own Figma personal access token (stored encrypted) and imports a frame, the site calls https://api.figma.com/v1 (me, files/<file>/nodes, files/<file>/images, images/<file>) with that token and downloads the frame's images into the media library from the addresses Figma's API returns (Figma hosts them, for example on `s3.us-west-2.amazonaws.com`). Nothing is sent to Zinn Digital®.
 
@@ -218,6 +216,9 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 == Changelog ==
 
+= 6.37.26 =
+* The free WordPress.org edition no longer bundles the licensing SDK, so it makes no remote request at all; upgrade links open the pricing page. The forms list in the editor is now administrators-only.
+
 = 6.37.25 =
 * Dependency security update (Renovate).
 
@@ -246,8 +247,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 = 6.37.17 =
 * Dependency security update (Renovate).
-
-= 6.37.16 =
-* Release build fixes: a form plugin's script moved off a block template is escaped where it is printed, and the WordPress coding standards pass on every file.
 
 The full history of every release is in changelog.txt, in the plugin's folder.

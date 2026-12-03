@@ -77,10 +77,7 @@ final class Batch {
 		add_action( 'plugins_loaded', array( self::class, 'maybe_start' ), 20 );
 		add_action( 'admin_init', array( self::class, 'maybe_start' ) );
 		add_action( self::HOOK, array( self::class, 'run_action' ) );
-		// Uninstall goes through the licensing SDK (Freemius refuses an uninstall.php).
-		if ( function_exists( 'pbsw_fs' ) ) {
-			pbsw_fs()->add_action( 'after_uninstall', array( self::class, 'uninstall' ) );
-		}
+		// Uninstall: pbsw_uninstall() (includes/bootstrap.php) calls uninstall() below.
 	}
 
 	/**

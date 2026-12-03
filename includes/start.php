@@ -70,7 +70,11 @@ require_once __DIR__ . '/admin-kit/load.php';
 		'slug'           => 'page-builder-sandwich',
 		'name'           => 'Page Builder Sandwich',
 		'version'        => PBSW_VERSION,
+		// The WordPress.org build has no licensing SDK (review P0TDX382477HGN, 2026-12-03): no accessor.
+		// dotorg-omit:begin
 		'fs'             => 'pbsw_fs',
+		// dotorg-omit:end
+		'pricing_url'    => 'https://pagebuildersandwich.com/pricing/',
 		'menu_slug'      => \ZinnDigital\PBS\Admin::SLUG,
 		'rest_namespace' => \ZinnDigital\PBS\Rest::NAMESPACE,
 		'file'           => PBSW_FILE,
