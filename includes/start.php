@@ -93,6 +93,9 @@ $pbsw_premium_entry = __DIR__ . '/pro_' . '_premium_only/class-pro.php'; // phpc
 if ( is_readable( $pbsw_premium_entry ) ) {
 	require_once $pbsw_premium_entry;
 	\ZinnDigital\PBS\Pro\Pro::licence();
+	// Say when Pro stopped (a trial ended unpaid) instead of going quiet or "not allowed".
+	require_once dirname( $pbsw_premium_entry ) . '/class-lapse.php';
+	\ZinnDigital\PBS\Pro\Lapse::boot( \ZinnDigital\PBS\Licensing::can_use_premium() );
 	if ( \ZinnDigital\PBS\Licensing::can_use_premium() ) {
 		\ZinnDigital\PBS\Pro\Pro::boot();
 	}
