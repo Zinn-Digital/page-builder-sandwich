@@ -7,7 +7,7 @@ Tags: page builder, website builder, blocks, landing page, ai
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 6.37.26
+Stable tag: 6.37.27
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -123,7 +123,7 @@ These services are used only by the Pro edition. Its code is not part of the fre
 
 = Licensing (Pro) =
 
-The Pro edition bundles the Freemius SDK for its licence, updates and trial. It contacts https://api.freemius.com only after you opt in or activate a licence. Terms: https://freemius.com/terms/ · Privacy policy: https://freemius.com/privacy/
+The Pro edition bundles the Freemius SDK for its licence, updates and trial. It contacts https://api.freemius.com only after you opt in or activate a licence; before connecting it checks the service is reachable by requesting `https://api.freemius.com/v1/ping.json`. Terms: https://freemius.com/terms/ · Privacy policy: https://freemius.com/privacy/
 
 = AI apps you connect (Pro) =
 
@@ -216,6 +216,9 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 == Changelog ==
 
+= 6.37.27 =
+* Readme: the Pro section names the licence reachability check (/v1/ping.json).
+
 = 6.37.26 =
 * The free WordPress.org edition no longer bundles the licensing SDK, so it makes no remote request at all; upgrade links open the pricing page. The forms list in the editor is now administrators-only.
 
@@ -244,8 +247,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 = 6.37.18 =
 * Readme tightened to the directory word limit, the kits notice names Zinn Digital® correctly in every language, and the developer hook reference documents pbs_enqueue_scripts.
-
-= 6.37.17 =
-* Dependency security update (Renovate).
 
 The full history of every release is in changelog.txt, in the plugin's folder.
