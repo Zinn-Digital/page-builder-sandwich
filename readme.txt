@@ -7,7 +7,7 @@ Tags: page builder, website builder, blocks, landing page, ai
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 6.37.27
+Stable tag: 6.37.28
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -216,6 +216,9 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 == Changelog ==
 
+= 6.37.28 =
+* Translations: the translation template now lists every interface string at its current place.
+
 = 6.37.27 =
 * Readme: the Pro section names the licence reachability check (/v1/ping.json).
 
@@ -244,8 +247,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 = 6.37.19 =
 * Dependency security update (Renovate).
-
-= 6.37.18 =
-* Readme tightened to the directory word limit, the kits notice names Zinn Digital® correctly in every language, and the developer hook reference documents pbs_enqueue_scripts.
 
 The full history of every release is in changelog.txt, in the plugin's folder.
