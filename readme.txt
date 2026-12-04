@@ -7,7 +7,7 @@ Tags: page builder, website builder, blocks, landing page, ai
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 6.37.32
+Stable tag: 6.37.33
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -216,6 +216,9 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 == Changelog ==
 
+= 6.37.33 =
+* Build tooling: cross-spawn 7.1.2 (security advisories GHSA-m6qr-m48x-3xhh and GHSA-ghv9-86vm-4v8m).
+
 = 6.37.32 =
 * Dependency security update (Renovate).
 
@@ -242,8 +245,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 = 6.37.24 =
 * Translations: interface translations refreshed (brand names kept as written).
-
-= 6.37.23 =
-* Shorter plugin description and coding-standards tidy-up in the legacy script loader. No change to how pages look or work.
 
 The full history of every release is in changelog.txt, in the plugin's folder.
