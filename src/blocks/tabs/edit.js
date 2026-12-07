@@ -23,6 +23,7 @@ import { useEffect, useState } from '@wordpress/element';
 import { plus } from '@wordpress/icons';
 
 import { cls } from '../shared/cls';
+import { stripTags } from '../shared/strip-tags';
 
 const TEMPLATE = [
 	[ 'pbsw/tab', {}, [ [ 'core/paragraph' ] ] ],
@@ -100,10 +101,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						options={ tabs.map( ( t, i ) => ( {
 							value: String( i ),
 							label:
-								( t.attributes.title || '' ).replace(
-									/<[^>]+>/g,
-									''
-								) || titleOf( i ),
+								stripTags( t.attributes.title ) || titleOf( i ),
 						} ) ) }
 						onChange={ ( value ) =>
 							setAttributes( { selected: Number( value ) } )

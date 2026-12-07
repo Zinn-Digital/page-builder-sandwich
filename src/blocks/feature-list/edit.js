@@ -26,6 +26,7 @@ import {
 	itemIcon,
 	listOps,
 } from '../shared/kit';
+import { stripTags } from '../shared/strip-tags';
 
 export default function Edit( { attributes, setAttributes, isSelected } ) {
 	const { items, icon, columns, level, accent } = attributes;
@@ -99,9 +100,7 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 							);
 						return (
 							<div key={ i } className="pbsw-kit-row">
-								<strong>
-									{ name.replace( /<[^>]*>/g, '' ) }
-								</strong>
+								<strong>{ stripTags( name ) }</strong>
 								<IconButton
 									svg={ item.icon }
 									iconRef={ item.iconId }
@@ -122,7 +121,7 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 								<ItemTools
 									index={ i }
 									count={ list.length }
-									name={ name.replace( /<[^>]*>/g, '' ) }
+									name={ stripTags( name ) }
 									onMove={ ( by ) =>
 										set( listOps.move( list, i, by ) )
 									}

@@ -5,15 +5,13 @@
 import { RichText } from '@wordpress/block-editor';
 
 import { safeUrl } from '../shared/kit-url';
+import { stripTags } from '../shared/strip-tags';
 
 export default function save( { attributes } ) {
 	const { title, content, level } = attributes;
 	const buttons = [ 'primary', 'secondary' ]
 		.map( ( k ) => ( {
-			text: ( attributes[ `${ k }Text` ] || '' ).replace(
-				/<[^>]*>/g,
-				''
-			),
+			text: stripTags( attributes[ `${ k }Text` ] ),
 			url: safeUrl( attributes[ `${ k }Url` ] ),
 		} ) )
 		.filter( ( b ) => b.text && b.url );

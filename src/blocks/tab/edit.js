@@ -10,6 +10,7 @@ import {
 import { PanelBody, TextControl } from '@wordpress/components';
 
 import { cls } from '../shared/cls';
+import { stripTags } from '../shared/strip-tags';
 
 export default function Edit( { attributes, setAttributes } ) {
 	const innerBlocksProps = useInnerBlocksProps(
@@ -23,10 +24,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					<TextControl
 						__next40pxDefaultSize
 						label={ __( 'Title', 'page-builder-sandwich' ) }
-						value={ ( attributes.title || '' ).replace(
-							/<[^>]+>/g,
-							''
-						) }
+						value={ stripTags( attributes.title ) }
 						onChange={ ( title ) => setAttributes( { title } ) }
 					/>
 				</PanelBody>

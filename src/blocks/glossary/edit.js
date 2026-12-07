@@ -12,6 +12,7 @@ import { Button, PanelBody, ToggleControl } from '@wordpress/components';
 
 import { cls } from '../shared/cls';
 import { ItemTools, listOps } from '../shared/kit';
+import { stripTags } from '../shared/strip-tags';
 
 export default function Edit( { attributes, setAttributes, isSelected } ) {
 	const { items, sort, showIndex, autoLink } = attributes;
@@ -62,7 +63,7 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 				>
 					{ list.map( ( item, i ) => {
 						const name =
-							( item.term || '' ).replace( /<[^>]*>/g, '' ) ||
+							stripTags( item.term ) ||
 							sprintf(
 								/* translators: %d: term number. */
 								__( 'Term %d', 'page-builder-sandwich' ),

@@ -18,6 +18,7 @@ import {
 
 import { cls } from '../shared/cls';
 import { Icon, ItemTools, Sr, listOps } from '../shared/kit';
+import { stripTags } from '../shared/strip-tags';
 
 const NEXT = { text: 'yes', yes: 'no', no: 'text' };
 
@@ -63,7 +64,7 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 				<PanelBody title={ __( 'Columns', 'page-builder-sandwich' ) }>
 					{ cols.map( ( col, i ) => {
 						const name =
-							( col.title || '' ).replace( /<[^>]*>/g, '' ) ||
+							stripTags( col.title ) ||
 							sprintf(
 								/* translators: %d: column number. */
 								__( 'Column %d', 'page-builder-sandwich' ),
@@ -169,7 +170,7 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 				>
 					{ body.map( ( row, i ) => {
 						const name =
-							( row.label || '' ).replace( /<[^>]*>/g, '' ) ||
+							stripTags( row.label ) ||
 							sprintf(
 								/* translators: %d: row number. */
 								__( 'Row %d', 'page-builder-sandwich' ),

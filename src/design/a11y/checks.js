@@ -7,6 +7,7 @@
  * `fix` describes an action the sidebar can apply: { type, ... } (see fixes.js).
  */
 import { __, sprintf } from '@wordpress/i18n';
+import { stripTags } from '../../blocks/shared/strip-tags';
 
 // ── Colour ──────────────────────────────────────────────────────────────────────────────────
 
@@ -571,11 +572,9 @@ export function checkHeadings( blocks ) {
 			continue;
 		}
 		const level = b.attributes?.level || 2;
-		const text = String(
-			b.attributes?.content?.text ?? b.attributes?.content ?? ''
-		)
-			.replace( /<[^>]*>/g, '' )
-			.trim();
+		const text = stripTags(
+			String( b.attributes?.content?.text ?? b.attributes?.content ?? '' )
+		).trim();
 		if ( ! text ) {
 			out.push(
 				finding(

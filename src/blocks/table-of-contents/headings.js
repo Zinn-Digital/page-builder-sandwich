@@ -1,3 +1,4 @@
+import { stripTags } from '../shared/strip-tags';
 /**
  * The editor's twin of Blocks\Site\Toc::headings()/slug(): the headings of the post being edited,
  * their anchors computed the same way, nested into the same list. Pure, so it is unit-tested
@@ -16,7 +17,7 @@ export function textOf( content ) {
 		typeof window !== 'undefined' && window.DOMParser
 			? new window.DOMParser().parseFromString( html, 'text/html' ).body
 					.textContent || ''
-			: html.replace( /<[^>]*>/g, '' );
+			: stripTags( html );
 	return text.replace( /\s+/g, ' ' ).trim();
 }
 

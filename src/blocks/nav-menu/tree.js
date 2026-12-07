@@ -1,3 +1,4 @@
+import { stripTags } from '../shared/strip-tags';
 /**
  * A menu title as plain text: entities decoded (the REST API sends `&#8217;` and friends), any
  * markup dropped. An inert document is built for it, so nothing runs or loads.
@@ -80,10 +81,7 @@ export function fromRecords( records ) {
 			id: r.id,
 			parent: r.parent || 0,
 			title: decodeEntities(
-				( r.title?.rendered || r.title?.raw || '' ).replace(
-					/<[^>]*>/g,
-					''
-				)
+				stripTags( r.title?.rendered || r.title?.raw || '' )
 			),
 			url: r.url || '',
 			desc: decodeEntities( r.description || '' ),
