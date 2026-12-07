@@ -7,7 +7,7 @@ Tags: page builder, website builder, blocks, landing page, ai
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 6.37.37
+Stable tag: 6.37.38
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -216,6 +216,9 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 == Changelog ==
 
+= 6.37.38 =
+* Translations: Tajik keeps the Facebook brand name; refreshed catalogues.
+
 = 6.37.37 =
 * Dependency security update (Renovate).
 
@@ -242,8 +245,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 = 6.37.29 =
 * When a Pro trial ends unpaid, the plugin now says Pro has stopped, that your settings are kept, and offers the upgrade.
-
-= 6.37.28 =
-* Translations: the translation template now lists every interface string at its current place.
 
 The full history of every release is in changelog.txt, in the plugin's folder.
