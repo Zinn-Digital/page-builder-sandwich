@@ -130,7 +130,7 @@
 	display: none;
 	min-block-size: 2.75rem;
 	padding-inline: 0.75rem;
-	border: 1px solid currentColor;
+	border: 1px solid var(--__PREFIX__-nav-toggle-border, currentColor);
 	border-radius: 0.375rem;
 	background: var(--__PREFIX__-nav-toggle-bg, transparent);
 	color: var(--__PREFIX__-nav-toggle, inherit);
@@ -143,20 +143,35 @@
 }
 
 .__PREFIX__-nav-menu--toggle-solid .__PREFIX__-nav-menu__toggle {
-	border-color: transparent;
+	border-color: var(--__PREFIX__-nav-toggle-border, transparent);
 	background: var(--__PREFIX__-nav-toggle-bg, var(--wp--preset--color--contrast, #111));
 	color: var(--__PREFIX__-nav-toggle, var(--wp--preset--color--base, #fff));
 }
 
 .__PREFIX__-nav-menu--toggle-plain .__PREFIX__-nav-menu__toggle {
 	padding-inline: 0.25rem;
-	border-color: transparent;
+	border-color: var(--__PREFIX__-nav-toggle-border, transparent);
+}
+
+/* Hover and focus border colours fall back to the normal colour, so the border never vanishes. */
+.__PREFIX__-nav-menu .__PREFIX__-nav-menu__toggle:is(:hover, :focus-visible) {
+	border-color: var(--__PREFIX__-nav-toggle-border-hover, var(--__PREFIX__-nav-toggle-border, currentColor));
+}
+
+.__PREFIX__-nav-menu--toggle-solid .__PREFIX__-nav-menu__toggle:is(:hover, :focus-visible),
+.__PREFIX__-nav-menu--toggle-plain .__PREFIX__-nav-menu__toggle:is(:hover, :focus-visible) {
+	border-color: var(--__PREFIX__-nav-toggle-border-hover, var(--__PREFIX__-nav-toggle-border, transparent));
 }
 
 .__PREFIX__-nav-menu__close {
 	display: none;
 	min-block-size: 2.75rem;
 	min-inline-size: 2.75rem;
+	border: 1px solid var(--__PREFIX__-nav-close-border, transparent);
+}
+
+.__PREFIX__-nav-menu .__PREFIX__-nav-menu__close:is(:hover, :focus-visible) {
+	border-color: var(--__PREFIX__-nav-close-border-hover, var(--__PREFIX__-nav-close-border, transparent));
 }
 
 .__PREFIX__-nav-menu__sub {

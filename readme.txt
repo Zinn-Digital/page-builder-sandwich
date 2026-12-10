@@ -7,7 +7,7 @@ Tags: page builder, website builder, blocks, landing page, ai
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 6.37.42
+Stable tag: 6.37.44
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -215,6 +215,9 @@ The admin and editor scripts are built from the readable sources in `src/` with 
 The same source and build tools are public at https://github.com/Zinn-Digital/page-builder-sandwich
 
 == Changelog ==
+
+= 6.37.44 =
+* Navigation toggle and close buttons: border colour, normal and hover, are now design settings.
 
 = 6.37.42 =
 * Tested up to WordPress 7.2.

@@ -24,87 +24,94 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class Props {
 
-	/** Stored key → file slug. Order is the order declarations are written in. */
+
+	/**
+	 * Stored key → file slug. Order is the order declarations are written in.
+	 */
 	public const INDEX = array(
 		// Layout.
-		'display'         => 'display',
-		'flexDirection'   => 'flex-direction',
-		'flexWrap'        => 'flex-wrap',
-		'justifyContent'  => 'justify-content',
-		'alignItems'      => 'align-items',
-		'gridColumns'     => 'grid-columns',
-		'gridRows'        => 'grid-rows',
-		'gridAreas'       => 'grid-areas',
-		'placeItems'      => 'place-items',
-		'gap'             => 'gap',
-		'contentWidth'    => 'content-width',
-		'alignSelf'       => 'align-self',
-		'colSpan'         => 'col-span',
-		'rowSpan'         => 'row-span',
-		'gridArea'        => 'grid-area',
-		'flexGrow'        => 'flex-grow',
-		'flexShrink'      => 'flex-shrink',
-		'flexBasis'       => 'flex-basis',
-		'order'           => 'order',
+		'display'              => 'display',
+		'flexDirection'        => 'flex-direction',
+		'flexWrap'             => 'flex-wrap',
+		'justifyContent'       => 'justify-content',
+		'alignItems'           => 'align-items',
+		'gridColumns'          => 'grid-columns',
+		'gridRows'             => 'grid-rows',
+		'gridAreas'            => 'grid-areas',
+		'placeItems'           => 'place-items',
+		'gap'                  => 'gap',
+		'contentWidth'         => 'content-width',
+		'alignSelf'            => 'align-self',
+		'colSpan'              => 'col-span',
+		'rowSpan'              => 'row-span',
+		'gridArea'             => 'grid-area',
+		'flexGrow'             => 'flex-grow',
+		'flexShrink'           => 'flex-shrink',
+		'flexBasis'            => 'flex-basis',
+		'order'                => 'order',
 		// Spacing.
-		'padding'         => 'padding',
-		'margin'          => 'margin',
+		'padding'              => 'padding',
+		'margin'               => 'margin',
 		// Size.
-		'width'           => 'width',
-		'minWidth'        => 'min-width',
-		'maxWidth'        => 'max-width',
-		'height'          => 'height',
-		'minHeight'       => 'min-height',
-		'maxHeight'       => 'max-height',
-		'aspectRatio'     => 'aspect-ratio',
+		'width'                => 'width',
+		'minWidth'             => 'min-width',
+		'maxWidth'             => 'max-width',
+		'height'               => 'height',
+		'minHeight'            => 'min-height',
+		'maxHeight'            => 'max-height',
+		'aspectRatio'          => 'aspect-ratio',
 		// Typography.
-		'fontFamily'      => 'font-family',
-		'fontSize'        => 'font-size',
-		'fontWeight'      => 'font-weight',
-		'fontStyle'       => 'font-style',
-		'lineHeight'      => 'line-height',
-		'letterSpacing'   => 'letter-spacing',
-		'textTransform'   => 'text-transform',
-		'textDecoration'  => 'text-decoration',
-		'textAlign'       => 'text-align',
+		'fontFamily'           => 'font-family',
+		'fontSize'             => 'font-size',
+		'fontWeight'           => 'font-weight',
+		'fontStyle'            => 'font-style',
+		'lineHeight'           => 'line-height',
+		'letterSpacing'        => 'letter-spacing',
+		'textTransform'        => 'text-transform',
+		'textDecoration'       => 'text-decoration',
+		'textAlign'            => 'text-align',
 		// Colour and background.
-		'color'           => 'color',
-		'backgroundColor' => 'background-color',
-		'backgroundImage' => 'background-image',
+		'color'                => 'color',
+		'backgroundColor'      => 'background-color',
+		'backgroundImage'      => 'background-image',
 		// Border.
-		'border'          => 'border',
-		'radius'          => 'radius',
+		'border'               => 'border',
+		'radius'               => 'radius',
 		// Shadow.
-		'boxShadow'       => 'box-shadow',
-		'textShadow'      => 'text-shadow',
+		'boxShadow'            => 'box-shadow',
+		'textShadow'           => 'text-shadow',
 		// Position.
-		'position'        => 'position',
-		'inset'           => 'inset',
-		'zIndex'          => 'z-index',
+		'position'             => 'position',
+		'inset'                => 'inset',
+		'zIndex'               => 'z-index',
 		// Transform (pbs-p4b): rotate, scale, skew, offset.
-		'transform'       => 'transform',
+		'transform'            => 'transform',
 		// Effects: W3 (pbs-r14) adds its lines here.
 		// Advanced.
-		'overflow'        => 'overflow',
-		'opacity'         => 'opacity',
-		'transition'      => 'transition',
-		'cursor'          => 'cursor',
-		'containerType'   => 'container-type',
+		'overflow'             => 'overflow',
+		'opacity'              => 'opacity',
+		'transition'           => 'transition',
+		'cursor'               => 'cursor',
+		'containerType'        => 'container-type',
 		// Menu (pbsw/nav-menu, NAV1): custom properties its stylesheet reads.
-		'navHover'        => 'nav-hover',
-		'navActive'       => 'nav-active',
-		'navGap'          => 'nav-gap',
-		'navPad'          => 'nav-pad',
-		'navSubBg'        => 'nav-sub-bg',
-		'navSubColor'     => 'nav-sub-color',
-		'navSubRadius'    => 'nav-sub-radius',
-		'navSubShadow'    => 'nav-sub-shadow',
-		'navDrawerBg'     => 'nav-drawer-bg',
-		'navDrawerColor'  => 'nav-drawer-color',
-		'navBackdrop'     => 'nav-backdrop',
-		'navDrawerWidth'  => 'nav-drawer-width',
-		'navToggle'       => 'nav-toggle',
-		'navToggleBg'     => 'nav-toggle-bg',
+		'navHover'             => 'nav-hover',
+		'navActive'            => 'nav-active',
+		'navGap'               => 'nav-gap',
+		'navPad'               => 'nav-pad',
+		'navSubBg'             => 'nav-sub-bg',
+		'navSubColor'          => 'nav-sub-color',
+		'navSubRadius'         => 'nav-sub-radius',
+		'navSubShadow'         => 'nav-sub-shadow',
+		'navDrawerBg'          => 'nav-drawer-bg',
+		'navDrawerColor'       => 'nav-drawer-color',
+		'navBackdrop'          => 'nav-backdrop',
+		'navDrawerWidth'       => 'nav-drawer-width',
+		'navToggle'            => 'nav-toggle',
+		'navToggleBg'          => 'nav-toggle-bg',
+		'navToggleBorder'      => 'nav-toggle-border',
+		'navToggleBorderHover' => 'nav-toggle-border-hover',
+		'navCloseBorder'       => 'nav-close-border',
+		'navCloseBorderHover'  => 'nav-close-border-hover',
 	);
 
 	/**
@@ -125,7 +132,7 @@ final class Props {
 		}
 		$props = array();
 		foreach ( self::INDEX as $key => $slug ) {
-			require_once __DIR__ . '/props/class-' . $slug . '.php';
+			include_once __DIR__ . '/props/class-' . $slug . '.php';
 			$class = __NAMESPACE__ . '\\Props\\' . str_replace( ' ', '_', ucwords( str_replace( '-', ' ', $slug ) ) );
 			$prop  = new $class();
 			if ( $prop instanceof Prop && $prop->key() === $key ) {
@@ -152,7 +159,7 @@ final class Props {
 	/**
 	 * One prop.
 	 *
-	 * @param string $key Stored key.
+	 * @param  string $key Stored key.
 	 * @return Prop|null
 	 */
 	public static function get( string $key ): ?Prop {
@@ -174,7 +181,7 @@ final class Props {
 	 * anything in the request has built the registry. A REST request often has not.
 	 * Only classes whose file is listed in INDEX are loaded.
 	 *
-	 * @param string $name Fully qualified class name.
+	 * @param  string $name Fully qualified class name.
 	 * @return void
 	 */
 	public static function autoload( string $name ): void {
@@ -184,7 +191,7 @@ final class Props {
 		}
 		$slug = strtolower( str_replace( '_', '-', substr( $name, strlen( $ns ) ) ) );
 		if ( in_array( $slug, self::INDEX, true ) ) {
-			require_once __DIR__ . '/props/class-' . $slug . '.php';
+			include_once __DIR__ . '/props/class-' . $slug . '.php';
 		}
 	}
 }

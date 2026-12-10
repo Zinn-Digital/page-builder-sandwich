@@ -71,6 +71,10 @@ import navBackdropProp from './nav-backdrop';
 import navDrawerWidthProp from './nav-drawer-width';
 import navToggleProp from './nav-toggle';
 import navToggleBgProp from './nav-toggle-bg';
+import navToggleBorderProp from './nav-toggle-border';
+import navToggleBorderHoverProp from './nav-toggle-border-hover';
+import navCloseBorderProp from './nav-close-border';
+import navCloseBorderHoverProp from './nav-close-border-hover';
 
 export const PROPS = [
 	displayProp,
@@ -140,6 +144,10 @@ export const PROPS = [
 	navDrawerWidthProp,
 	navToggleProp,
 	navToggleBgProp,
+	navToggleBorderProp,
+	navToggleBorderHoverProp,
+	navCloseBorderProp,
+	navCloseBorderHoverProp,
 ];
 
 /** Key → prop. */
