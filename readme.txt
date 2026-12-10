@@ -7,7 +7,7 @@ Tags: page builder, website builder, blocks, landing page, ai
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 6.37.44
+Stable tag: 6.37.45
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -216,6 +216,9 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 == Changelog ==
 
+= 6.37.45 =
+* AI assistants: an ability that changes settings also accepts its input as a JSON body, instead of silently ignoring it.
+
 = 6.37.44 =
 * Navigation toggle and close buttons: border colour, normal and hover, are now design settings.
 
@@ -242,11 +245,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 = 6.37.35 =
 * European Portuguese (pt_PT) translation (ANS-259).
-
-= 6.37.34 =
-* Support is free on every plan, free and Pro: premium, emergency-speed, 24/7 support in 58 languages, included free. The plan table and the Plans and Get help screens now say so to every user.
-
-= 6.37.33 =
-* Build tooling: cross-spawn 7.1.2 (security advisories GHSA-m6qr-m48x-3xhh and GHSA-ghv9-86vm-4v8m).
 
 The full history of every release is in changelog.txt, in the plugin's folder.
