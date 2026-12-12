@@ -7,7 +7,7 @@ Tags: page builder, website builder, blocks, landing page, ai
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 6.37.45
+Stable tag: 6.37.46
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -216,6 +216,9 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 == Changelog ==
 
+= 6.37.46 =
+* Dependency security update (Renovate).
+
 = 6.37.45 =
 * AI assistants: an ability that changes settings also accepts its input as a JSON body, instead of silently ignoring it.
 
@@ -242,8 +245,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 = 6.37.36 =
 * The Zinn® Pro Membership and Zinn® Ads cards link the European Portuguese (pt-PT) page for pt-PT admins (ANS-259).
-
-= 6.37.35 =
-* European Portuguese (pt_PT) translation (ANS-259).
 
 The full history of every release is in changelog.txt, in the plugin's folder.
