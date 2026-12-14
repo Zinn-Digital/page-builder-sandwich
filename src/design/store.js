@@ -19,7 +19,28 @@ export const config = () =>
 		atRules: [],
 	};
 
-const DEFAULT = { breakpoint: 'base', hover: false, atRule: '' };
+/** Where the "Show only set values" switch is remembered, per browser (pbs-r27). */
+export const ONLY_SET_KEY = 'pbswDesignOnlySet';
+
+/**
+ * The remembered switch. Storage can be blocked (private mode, a sandboxed frame): then it is off.
+ *
+ * @return {boolean} Whether only set values are shown.
+ */
+export function rememberedOnlySet() {
+	try {
+		return window.localStorage?.getItem( ONLY_SET_KEY ) === '1';
+	} catch {
+		return false;
+	}
+}
+
+const DEFAULT = {
+	breakpoint: 'base',
+	hover: false,
+	atRule: '',
+	onlySet: rememberedOnlySet(),
+};
 
 export const store = createReduxStore( STORE, {
 	reducer( state = DEFAULT, action ) {
@@ -32,6 +53,10 @@ export const store = createReduxStore( STORE, {
 				return state.hover === action.hover
 					? state
 					: { ...state, hover: action.hover };
+			case 'SET_ONLY_SET':
+				return state.onlySet === action.onlySet
+					? state
+					: { ...state, onlySet: action.onlySet };
 			case 'SET_AT_RULE':
 				return state.atRule === action.atRule
 					? state
@@ -45,6 +70,17 @@ export const store = createReduxStore( STORE, {
 			breakpoint,
 		} ),
 		setHover: ( hover ) => ( { type: 'SET_HOVER', hover: !! hover } ),
+		setOnlySet( onlySet ) {
+			try {
+				window.localStorage?.setItem(
+					ONLY_SET_KEY,
+					onlySet ? '1' : '0'
+				);
+			} catch {
+				// Not remembered; the switch still works for this visit.
+			}
+			return { type: 'SET_ONLY_SET', onlySet: !! onlySet };
+		},
 		// An at-rule preset id ('' = no condition): the Style tab then edits `pbs.s['@<id>']`.
 		setAtRule: ( atRule ) => ( {
 			type: 'SET_AT_RULE',
@@ -54,6 +90,7 @@ export const store = createReduxStore( STORE, {
 	selectors: {
 		getBreakpoint: ( state ) => state.breakpoint,
 		isHover: ( state ) => state.hover,
+		isOnlySet: ( state ) => !! state.onlySet,
 		getAtRule: ( state ) => state.atRule,
 	},
 } );

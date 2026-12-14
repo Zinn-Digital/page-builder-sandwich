@@ -16,6 +16,7 @@ import {
 	PanelBody,
 	SelectControl,
 	Slot,
+	ToggleControl,
 	Tooltip,
 	// eslint-disable-next-line @wordpress/no-unsafe-wp-apis -- no stable export exists (WordPress 6.8-7.1); core's own panels use it.
 	__experimentalToggleGroupControl as ToggleGroupControl,
@@ -299,11 +300,22 @@ function HideOn( { design } ) {
  * @param {Array<Object>} props.shown     Props to show.
  * @param {string}        props.blockName Block name ('' for a global class).
  * @param {Element}       props.advanced  Extra content of the Advanced section.
+ * @param {boolean}       props.onlySet   Show only the props with a value here (pbs-r27).
  * @return {Element} Sections.
  */
-export function Sections( { design, shown, blockName, advanced = null } ) {
-	return SECTIONS().map( ( [ group, title ] ) => {
-		const props = shown.filter( ( p ) => p.group === group );
+export function Sections( {
+	design,
+	shown,
+	blockName,
+	advanced = null,
+	onlySet = false,
+} ) {
+	const visible = setPropsOnly( shown, design, onlySet );
+	if ( onlySet && ! visible.length && ! advanced ) {
+		return <NothingSet />;
+	}
+	const sections = SECTIONS().map( ( [ group, title ] ) => {
+		const props = visible.filter( ( p ) => p.group === group );
 		if ( ! props.length && ( group !== 'advanced' || ! advanced ) ) {
 			return null;
 		}
@@ -312,7 +324,8 @@ export function Sections( { design, shown, blockName, advanced = null } ) {
 		).length;
 		return (
 			<PanelBody
-				key={ group }
+				// Remounted when the switch flips, so every section left open shows its values at once.
+				key={ `${ group }-${ onlySet ? 'set' : 'all' }` }
 				title={
 					count
 						? sprintf(
@@ -326,7 +339,7 @@ export function Sections( { design, shown, blockName, advanced = null } ) {
 							)
 						: title
 				}
-				initialOpen={ group === 'layout' }
+				initialOpen={ onlySet || group === 'layout' }
 				className={ `pbsw-design-section pbsw-design-section--${ group }` }
 			>
 				{ props.map( ( p ) => (
@@ -341,6 +354,70 @@ export function Sections( { design, shown, blockName, advanced = null } ) {
 			</PanelBody>
 		);
 	} );
+	return onlySet && ! visible.length ? (
+		<>
+			<NothingSet />
+			{ sections }
+		</>
+	) : (
+		sections
+	);
+}
+
+/**
+ * The props a section list shows: all of them, or with the switch on only those that have a value
+ * at the breakpoint and state being edited (an inherited value is not this one's, so it is hidden).
+ *
+ * @param {Array<Object>} shown   Props that apply to the block.
+ * @param {Object}        design  useDesign() result.
+ * @param {boolean}       onlySet Whether only set values are shown.
+ * @return {Array<Object>} Props to show.
+ */
+export function setPropsOnly( shown, design, onlySet ) {
+	return onlySet
+		? shown.filter( ( p ) => design.get( p.key ) !== undefined )
+		: shown;
+}
+
+/**
+ * What the Style tab says when the switch is on and nothing is set here.
+ *
+ * @return {Element} Notice.
+ */
+function NothingSet() {
+	return (
+		<p className="pbsw-design__nothing-set">
+			{ __(
+				'Nothing is set here at this screen size and state. Switch off "Show only set values" to add a value.',
+				'page-builder-sandwich'
+			) }
+		</p>
+	);
+}
+
+/**
+ * "Show only set values" (pbs-r27): hides every control without a value at the breakpoint and
+ * state being edited, so a user sees at a glance what a block changes. Remembered per browser.
+ *
+ * @return {Element} Switch.
+ */
+export function OnlySetToggle() {
+	const onlySet = useSelect( ( select ) => select( STORE ).isOnlySet(), [] );
+	const { setOnlySet } = useDispatch( STORE );
+	return (
+		<div className="pbsw-design__only-set">
+			<ToggleControl
+				__nextHasNoMarginBottom
+				label={ __( 'Show only set values', 'page-builder-sandwich' ) }
+				help={ __(
+					'Hides every setting without a value at this screen size and state.',
+					'page-builder-sandwich'
+				) }
+				checked={ onlySet }
+				onChange={ setOnlySet }
+			/>
+		</div>
+	);
 }
 
 /**
@@ -396,11 +473,12 @@ export function designFromValue( value, onChange, bp, hover, atRule = '' ) {
  * @return {Element} Editor.
  */
 export function StylePanel( { value, onChange } ) {
-	const { bp, hover, atRule } = useSelect(
+	const { bp, hover, atRule, onlySet } = useSelect(
 		( select ) => ( {
 			bp: select( STORE ).getBreakpoint(),
 			hover: select( STORE ).isHover(),
 			atRule: activeAtRule( select( STORE ).getAtRule() ),
+			onlySet: select( STORE ).isOnlySet(),
 		} ),
 		[]
 	);
@@ -409,7 +487,13 @@ export function StylePanel( { value, onChange } ) {
 	return (
 		<div className="pbsw-design pbsw-design--class">
 			<Switcher design={ design } />
-			<Sections design={ design } shown={ shown } blockName="" />
+			<OnlySetToggle />
+			<Sections
+				design={ design }
+				shown={ shown }
+				blockName=""
+				onlySet={ onlySet }
+			/>
 		</div>
 	);
 }
@@ -426,6 +510,7 @@ export default function DesignPanel( { clientId, name } ) {
 	const design = useDesign( clientId );
 	const list = config().breakpoints;
 	const [ target, setTarget ] = useState( 'block' );
+	const onlySet = useSelect( ( select ) => select( STORE ).isOnlySet(), [] );
 	const { attributes, parent, hasItems } = useSelect(
 		( select ) => {
 			const be = select( blockEditorStore );
@@ -477,11 +562,13 @@ export default function DesignPanel( { clientId, name } ) {
 					/>
 				) }
 				<Switcher design={ items ? itemDesign : design } />
+				<OnlySetToggle />
 				{ items && (
 					<Sections
 						design={ itemDesign }
 						shown={ itemProps( PROPS ) }
 						blockName=""
+						onlySet={ onlySet }
 					/>
 				) }
 				{ ! items && (
@@ -489,6 +576,7 @@ export default function DesignPanel( { clientId, name } ) {
 						design={ design }
 						shown={ shown }
 						blockName={ name }
+						onlySet={ onlySet }
 						advanced={
 							<>
 								<HideOn design={ design } />

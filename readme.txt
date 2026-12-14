@@ -7,7 +7,7 @@ Tags: page builder, website builder, blocks, landing page, ai
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 6.37.50
+Stable tag: 6.37.52
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,7 +56,7 @@ Google Fonts are hosted on your own site. Only when an administrator adds a font
 * Terms: https://developers.google.com/terms
 * Privacy policy: https://policies.google.com/privacy
 
-Background videos from YouTube or Vimeo, set on a section in Page Builder Sandwich 5.x. The section shows a poster stored on your site and a "Play background video" button; nothing is loaded from YouTube or Vimeo until a visitor presses it. Then their browser loads the player from `https://www.youtube-nocookie.com` or `https://player.vimeo.com` ("do not track" on), which receives what any embed does (IP address, browser details, video ID); nothing else is sent.
+Background videos from YouTube or Vimeo (sections from Page Builder Sandwich 5.x) show a poster stored on your site and a "Play background video" button; nothing loads from YouTube or Vimeo until a visitor presses it. Then their browser loads `https://www.youtube-nocookie.com` or `https://player.vimeo.com` ("do not track" on), which receives what any embed does (IP address, browser details, video ID).
 
 * YouTube terms: https://www.youtube.com/t/terms
 * YouTube (Google) privacy policy: https://policies.google.com/privacy
@@ -139,6 +139,8 @@ Figma import (Pro): only when an administrator connects their own Figma personal
 * Terms: https://www.figma.com/legal/tos/
 * Privacy policy: https://www.figma.com/legal/privacy/
 
+Form human check (Pro), off by default. Only when an administrator picks Cloudflare Turnstile or Google reCAPTCHA v3 (Marketing, Form human check) and saves both keys, pages with a PBS form load that service's script (https://challenges.cloudflare.com/turnstile/v0/api.js or https://www.google.com/recaptcha/api.js), and each submission sends the visitor's token and the secret key to its siteverify endpoint. No IP address or form content is sent. Terms and privacy: https://www.cloudflare.com/website-terms/, https://www.cloudflare.com/privacypolicy/, https://policies.google.com/terms, https://policies.google.com/privacy.
+
 Crypto prices block (Pro). Your site, never your visitors, asks CoinGecko's public API (no key) for the coins and currency the block shows: `https://api.coingecko.com/api/v3/simple/price` and `https://api.coingecko.com/api/v3/coins/<coin>/market_chart`. Answers are kept on your site and refreshed in the background while pages with the block are visited; nothing about visitors is sent.
 
 * Service: https://www.coingecko.com
@@ -157,7 +159,7 @@ Adobe Fonts (Pro, off unless you connect it). If you enter an Adobe Fonts kit id
 * Terms: https://www.adobe.com/legal/terms.html
 * Privacy policy: https://www.adobe.com/privacy/policy.html
 
-YouTube and Vimeo videos in the video playlist and video gallery blocks (Pro). Each video shows as a poster stored on your site and a play button; nothing is requested from YouTube or Vimeo until a visitor presses play. Then that video's player loads from `https://www.youtube-nocookie.com`, or `https://player.vimeo.com` with "do not track" set, sending what any embed sends (IP address, browser details, video ID). Posters are fetched once, when an author saves the post (never on a page view): from `https://i.ytimg.com` for YouTube; for Vimeo the address is read from `https://vimeo.com/api/oembed.json` and the image downloaded from `https://i.vimeocdn.com`. Those requests carry only the video ID. A video given a poster from the media library is never fetched.
+YouTube and Vimeo videos in the video playlist and video gallery blocks (Pro). Nothing is requested from YouTube or Vimeo until a visitor presses play; then the player loads from `https://www.youtube-nocookie.com` or `https://player.vimeo.com` ("do not track" set), sending what any embed sends (IP address, browser details, video ID). When an author saves the post, posters are fetched once from `https://i.ytimg.com`, or for Vimeo via `https://vimeo.com/api/oembed.json` and `https://i.vimeocdn.com`, carrying only the video ID; a poster chosen from the media library is never fetched.
 
 Terms and privacy policies: as for background videos above.
 
@@ -216,6 +218,12 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 == Changelog ==
 
+= 6.37.52 =
+* Style tab: a "Show only set values" switch hides every setting without a value at the screen size and state being edited, so you see at a glance what a block changes. Remembered per browser.
+
+= 6.37.51 =
+* Pro: forms can ask for a human check, Cloudflare Turnstile or Google reCAPTCHA v3 (Marketing, Form human check; off by default). The check runs after the fields are valid and before any form action; a refusal says the human check refused.
+
 = 6.37.50 =
 * Dependency security update (Renovate).
 
@@ -239,11 +247,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 = 6.37.42 =
 * Tested up to WordPress 7.2.
-
-= 6.37.41 =
-* Dependency security update (Renovate).
-
-= 6.37.40 =
-* Regenerate the translation template (POT) after a source change.
 
 The full history of every release is in changelog.txt, in the plugin's folder.
