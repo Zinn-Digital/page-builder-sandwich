@@ -7,7 +7,7 @@ Tags: page builder, website builder, blocks, landing page, ai
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 6.37.53
+Stable tag: 6.37.54
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -218,6 +218,9 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 == Changelog ==
 
+= 6.37.54 =
+* Pro: the form human check (Turnstile) now really hides after a form is sent; a layout rule kept it on screen.
+
 = 6.37.53 =
 * Pro: after a form is sent, the human check (Turnstile) hides with the fields, so only the thank-you text stays.
 
@@ -244,8 +247,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 = 6.37.45 =
 * AI assistants: an ability that changes settings also accepts its input as a JSON body, instead of silently ignoring it.
-
-= 6.37.44 =
-* Navigation toggle and close buttons: border colour, normal and hover, are now design settings.
 
 The full history of every release is in changelog.txt, in the plugin's folder.
