@@ -7,7 +7,7 @@ Tags: page builder, website builder, blocks, landing page, ai
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 6.37.54
+Stable tag: 6.37.55
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -218,6 +218,9 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 == Changelog ==
 
+= 6.37.55 =
+* Posts and Slider blocks: choose tags as well as categories, and show posts that match any chosen term or every one of them (AND/OR).
+
 = 6.37.54 =
 * Pro: the form human check (Turnstile) now really hides after a form is sent; a layout rule kept it on screen.
 
@@ -244,8 +247,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 = 6.37.46 =
 * Dependency security update (Renovate).
-
-= 6.37.45 =
-* AI assistants: an ability that changes settings also accepts its input as a JSON body, instead of silently ignoring it.
 
 The full history of every release is in changelog.txt, in the plugin's folder.
