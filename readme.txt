@@ -7,7 +7,7 @@ Tags: page builder, website builder, blocks, landing page, ai
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 6.37.59
+Stable tag: 6.37.60
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -218,6 +218,9 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 == Changelog ==
 
+= 6.37.60 =
+* Dependency security update (Renovate).
+
 = 6.37.59 =
 * Pro: the two inputs of the AI app tool that checks a form human check key now read in every language.
 
@@ -244,8 +247,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 = 6.37.51 =
 * Pro: forms can ask for a human check, Cloudflare Turnstile or Google reCAPTCHA v3 (Marketing, Form human check; off by default). The check runs after the fields are valid and before any form action; a refusal says the human check refused.
-
-= 6.37.50 =
-* Dependency security update (Renovate).
 
 The full history of every release is in changelog.txt, in the plugin's folder.
