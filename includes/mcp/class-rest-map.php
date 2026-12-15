@@ -155,7 +155,7 @@ final class Rest_Map {
 				'label'       => __( 'List forms', 'page-builder-sandwich' ),
 				'description' => __( 'Lists the forms built with the Form block and the form plugins it can embed.', 'page-builder-sandwich' ),
 				'edition'     => 'pro',
-				'capability'  => 'edit_posts (the REST route\'s own check)',
+				'capability'  => 'manage_options (the REST route\'s own check)',
 			),
 			array(
 				'method'      => 'GET',
@@ -417,11 +417,6 @@ final class Rest_Map {
 				'method' => 'GET',
 				'route'  => '/pbsw/v1/widgets/fields',
 				'exempt' => 'editor helper: a legacy widget\'s fields for the Widget block\'s sidebar',
-			),
-			array(
-				'method' => 'POST',
-				'route'  => '/zd-l/v1/newsletter',
-				'exempt' => 'public visitor route: a newsletter form a visitor submits',
 			),
 			array(
 				'method' => 'POST',

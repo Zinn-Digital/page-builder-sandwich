@@ -7,7 +7,7 @@ Tags: page builder, website builder, blocks, landing page, ai
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 6.37.56
+Stable tag: 6.37.58
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -218,6 +218,12 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 == Changelog ==
 
+= 6.37.58 =
+* Pro: AI app connections ask for the right capability on every tool; Google reCAPTCHA stays untranslated in every language.
+
+= 6.37.57 =
+* Pro: the AI app tool that checks a form human check key lists its provider and secret inputs again, so a pasted key can be checked.
+
 = 6.37.56 =
 * Translations: the Check key button, the human check key ability and the Posts block AND/OR options now read in every language.
 
@@ -240,12 +246,6 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 * Dependency security update (Renovate).
 
 = 6.37.49 =
-* Dependency security update (Renovate).
-
-= 6.37.48 =
-* Security: build tooling now uses css-what 8.1.0 (GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff, GHSA-2xp8-p559-r942).
-
-= 6.37.47 =
 * Dependency security update (Renovate).
 
 The full history of every release is in changelog.txt, in the plugin's folder.
