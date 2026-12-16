@@ -7,7 +7,7 @@ Tags: page builder, website builder, blocks, landing page, ai
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 6.37.66
+Stable tag: 6.37.67
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -218,6 +218,9 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 == Changelog ==
 
+= 6.37.67 =
+* Translations: one new editor string in every language.
+
 = 6.37.66 =
 * The Freemius opt-in notice now re-renders in the site's language once its translations arrive, instead of staying in English.
 
@@ -244,8 +247,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 = 6.37.58 =
 * Pro: AI app connections ask for the right capability on every tool; Google reCAPTCHA stays untranslated in every language.
-
-= 6.37.57 =
-* Pro: the AI app tool that checks a form human check key lists its provider and secret inputs again, so a pasted key can be checked.
 
 The full history of every release is in changelog.txt, in the plugin's folder.
