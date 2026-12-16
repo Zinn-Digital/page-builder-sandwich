@@ -109,6 +109,7 @@ return array(
 	'ZinnDigital\\PBS\\Design\\Props\\Grid_Areas' => 'includes/design/props/class-grid-areas.php',
 	'ZinnDigital\\PBS\\Design\\Props\\Grid_Columns' => 'includes/design/props/class-grid-columns.php',
 	'ZinnDigital\\PBS\\Design\\Props\\Grid_Rows' => 'includes/design/props/class-grid-rows.php',
+	'ZinnDigital\\PBS\\Design\\Props\\Heading_Color' => 'includes/design/props/class-heading-color.php',
 	'ZinnDigital\\PBS\\Design\\Props\\Height' => 'includes/design/props/class-height.php',
 	'ZinnDigital\\PBS\\Design\\Props\\Inset' => 'includes/design/props/class-inset.php',
 	'ZinnDigital\\PBS\\Design\\Props\\Justify_Content' => 'includes/design/props/class-justify-content.php',

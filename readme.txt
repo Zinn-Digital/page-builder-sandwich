@@ -7,7 +7,7 @@ Tags: page builder, website builder, blocks, landing page, ai
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 6.37.64
+Stable tag: 6.37.65
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -218,6 +218,9 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 == Changelog ==
 
+= 6.37.65 =
+* Heading colour for section, container, row, column and widget blocks (Design settings).
+
 = 6.37.64 =
 * AI agents: read-settings and change-settings now describe the plain RSS feed and search results setting.
 
@@ -244,8 +247,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 = 6.37.56 =
 * Translations: the Check key button, the human check key ability and the Posts block AND/OR options now read in every language.
-
-= 6.37.55 =
-* Posts and Slider blocks: choose tags as well as categories, and show posts that match any chosen term or every one of them (AND/OR).
 
 The full history of every release is in changelog.txt, in the plugin's folder.

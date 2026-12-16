@@ -12,6 +12,9 @@ import { MIX_FALLBACK, mixFallback } from './values';
 
 export const ID_PATTERN = /^[a-z0-9]{8}$/;
 
+/** Descendant selector of the 'headings' target (Compiler::HEADINGS). */
+export const HEADINGS = ' :where(h1,h2,h3,h4,h5,h6)';
+
 const isObject = ( v ) =>
 	v !== null && typeof v === 'object' && ! Array.isArray( v );
 
@@ -21,10 +24,10 @@ const isObject = ( v ) =>
  * @param {Object} values    Stored values.
  * @param {string} prefix    Prefix.
  * @param {string} blockName Block name.
- * @return {{own:string,layout:string,all:string}} Declarations.
+ * @return {{own:string,layout:string,headings:string,all:string}} Declarations.
  */
 export function declarations( values, prefix, blockName = '' ) {
-	const out = { own: [], layout: [], all: [] };
+	const out = { own: [], layout: [], headings: [], all: [] };
 	for ( const prop of PROPS ) {
 		if (
 			! Object.prototype.hasOwnProperty.call( values, prop.key ) ||
@@ -36,17 +39,22 @@ export function declarations( values, prefix, blockName = '' ) {
 		if ( clean === null ) {
 			continue;
 		}
-		const target = prop.target === 'layout' ? 'layout' : 'own';
+		const target = [ 'layout', 'headings' ].includes( prop.target )
+			? prop.target
+			: 'own';
 		for ( const [ property, value ] of Object.entries(
 			prop.toCss( clean, prefix )
 		) ) {
 			out[ target ].push( `${ property }:${ value }` );
-			out.all.push( `${ property }:${ value }` );
+			if ( target !== 'headings' ) {
+				out.all.push( `${ property }:${ value }` );
+			}
 		}
 	}
 	return {
 		own: out.own.join( ';' ),
 		layout: out.layout.join( ';' ),
+		headings: out.headings.join( ';' ),
 		all: out.all.join( ';' ),
 	};
 }
@@ -138,6 +146,7 @@ export function blockRules( block, prefix, ids ) {
 				continue;
 			}
 			const d = declarations( values, prefix, block.blockName || '' );
+			css += rule( selector + pseudo + HEADINGS, d.headings );
 			if ( suffix === '' ) {
 				css += rule( selector + pseudo, d.all );
 				continue;
@@ -321,6 +330,7 @@ export function previewCss( block, prefix, bpIds, hover = false, atRule = '' ) {
 			}
 			const sel = selector + ( pseudo === ':hover' ? ':hover' : '' );
 			const d = declarations( values, prefix, block.blockName || '' );
+			css += d.headings ? `${ sel }${ HEADINGS }{${ d.headings }}` : '';
 			if ( suffix === '' ) {
 				css += d.all ? `${ sel }{${ d.all }}` : '';
 			} else {
@@ -333,6 +343,7 @@ export function previewCss( block, prefix, bpIds, hover = false, atRule = '' ) {
 	const forced = atRule ? pbs.s?.[ `@${ atRule }` ] : null;
 	if ( isObject( forced ) ) {
 		const d = declarations( forced, prefix, block.blockName || '' );
+		css += d.headings ? `${ selector }${ HEADINGS }{${ d.headings }}` : '';
 		if ( suffix === '' ) {
 			css += d.all ? `${ selector }{${ d.all }}` : '';
 		} else {

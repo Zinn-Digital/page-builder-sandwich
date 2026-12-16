@@ -33,6 +33,9 @@ final class Compiler {
 	/** A valid element id. */
 	public const ID_PATTERN = '/^[a-z0-9]{8}$/';
 
+	/** Descendant selector of the 'headings' target: no weight of its own, so a heading's own value wins. */
+	public const HEADINGS = ' :where(h1,h2,h3,h4,h5,h6)';
+
 	/**
 	 * Compile every block in a parsed tree (inner blocks included).
 	 *
@@ -154,6 +157,7 @@ final class Compiler {
 					continue;
 				}
 				$decl = self::declarations( $values, $prefix, $name );
+				$css .= self::rule( $selector . $pseudo . self::HEADINGS, $decl['headings'] );
 				if ( '' === $suffix ) {
 					$css .= self::rule( $selector . $pseudo, $decl['all'] );
 					continue;
@@ -222,13 +226,14 @@ final class Compiler {
 	 * @param array<string, mixed> $values     Stored prop values.
 	 * @param string               $prefix     Prefix.
 	 * @param string               $block_name Block name.
-	 * @return array{'': string, layout: string, all: string}
+	 * @return array{'': string, layout: string, headings: string, all: string}
 	 */
 	public static function declarations( array $values, string $prefix, string $block_name = '' ): array {
 		$out = array(
-			''       => '',
-			'layout' => '',
-			'all'    => '',
+			''         => '',
+			'layout'   => '',
+			'headings' => '',
+			'all'      => '',
 		);
 		foreach ( Props::all() as $key => $prop ) {
 			if ( ! array_key_exists( $key, $values ) || ! $prop->applies_to( $block_name ) ) {
@@ -238,10 +243,12 @@ final class Compiler {
 			if ( null === $clean ) {
 				continue;
 			}
-			$target = 'layout' === $prop->target() ? 'layout' : '';
+			$target = in_array( $prop->target(), array( 'layout', 'headings' ), true ) ? $prop->target() : '';
 			foreach ( $prop->to_css( $clean, $prefix ) as $property => $value ) {
 				$out[ $target ] .= $property . ':' . $value . ';';
-				$out['all']     .= $property . ':' . $value . ';';
+				if ( 'headings' !== $target ) {
+					$out['all'] .= $property . ':' . $value . ';';
+				}
 			}
 		}
 		foreach ( $out as $k => $v ) {

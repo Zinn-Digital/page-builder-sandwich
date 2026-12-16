@@ -73,6 +73,7 @@ final class Props {
 		// Colour and background.
 		'color'                => 'color',
 		'backgroundColor'      => 'background-color',
+		'headingColor'         => 'heading-color',
 		'backgroundImage'      => 'background-image',
 		// Border.
 		'border'               => 'border',

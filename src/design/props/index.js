@@ -43,6 +43,7 @@ import textDecorationProp from './text-decoration';
 import textAlignProp from './text-align';
 import colorProp from './color';
 import backgroundColorProp from './background-color';
+import headingColorProp from './heading-color';
 import backgroundImageProp from './background-image';
 import borderProp from './border';
 import radiusProp from './radius';
@@ -116,6 +117,7 @@ export const PROPS = [
 	textAlignProp,
 	colorProp,
 	backgroundColorProp,
+	headingColorProp,
 	backgroundImageProp,
 	borderProp,
 	radiusProp,

@@ -31,7 +31,8 @@ abstract class Prop {
 
 	/**
 	 * Which element of a block the declarations land on: '' = the block's own element,
-	 * 'layout' = the element that lays out the children (a boxed section's inner wrapper).
+	 * 'layout' = the element that lays out the children (a boxed section's inner wrapper),
+	 * 'headings' = every h1-h6 inside the block (Compiler::HEADINGS).
 	 */
 	public const TARGET = '';
 
@@ -67,7 +68,7 @@ abstract class Prop {
 	}
 
 	/**
-	 * The target element ('' or 'layout').
+	 * The target element ('', 'layout' or 'headings').
 	 *
 	 * @return string
 	 */
