@@ -17,6 +17,7 @@ import AgentReady from './AgentReady';
 import Breakpoints from './Breakpoints';
 import Debug from './Debug';
 import DropWrap from './DropWrap';
+import FeedSearch from './FeedSearch';
 import LegacyContent from './LegacyContent';
 import { isValidPrefix } from './prefix';
 
@@ -128,6 +129,13 @@ export default function App( { data } ) {
 					<DropWrap
 						path={ data.restPath }
 						value={ settings.drop_wrap }
+						onSaved={ setSettings }
+					/>
+				) }
+				{ settings && (
+					<FeedSearch
+						path={ data.restPath }
+						value={ settings.plain_feed_search }
 						onSaved={ setSettings }
 					/>
 				) }

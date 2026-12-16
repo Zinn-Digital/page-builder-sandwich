@@ -31,6 +31,13 @@ final class Settings {
 	public const DROP_WRAPS = array( 'none', 'row', 'container' );
 
 	/**
+	 * Option: show this plugin's blocks as plain content in feeds and on search result pages
+	 * (pbs-r30, Blocks\Feed_Search). Its own autoloaded row, so a change never rewrites
+	 * `pbsw_settings`.
+	 */
+	public const PLAIN_FEED_SEARCH_OPTION = 'pbsw_plain_feed_search';
+
+	/**
 	 * The prefix of the wordpress.org build, fixed: the directory requires every handle, cookie,
 	 * uploads folder and REST namespace to carry the plugin's own prefix.
 	 */
@@ -110,6 +117,19 @@ final class Settings {
 				update_option( self::DROP_WRAP_OPTION, $wrap, false );
 			}
 		}
+		if ( array_key_exists( 'plain_feed_search', $input ) ) {
+			$plain = $input['plain_feed_search'];
+			if ( ! is_bool( $plain ) ) {
+				return new \WP_Error(
+					'pbsw_invalid_plain_feed_search',
+					__( 'Plain content in feeds and search results is either on or off.', 'page-builder-sandwich' ),
+					array( 'status' => 400 )
+				);
+			}
+			if ( self::plain_feed_search() !== $plain ) {
+				update_option( self::PLAIN_FEED_SEARCH_OPTION, $plain ? 1 : 0, true );
+			}
+		}
 		// dotorg-omit:begin
 		if ( array_key_exists( 'mcp', $input ) ) {
 			$current['mcp'] = (bool) $input['mcp'];
@@ -121,6 +141,17 @@ final class Settings {
 		}
 
 		return true;
+	}
+
+	/**
+	 * Whether this plugin's blocks show as plain content in feeds and on search result pages
+	 * (off until someone switches it on).
+	 *
+	 * @return bool
+	 */
+	public static function plain_feed_search(): bool {
+		$stored = get_option( self::PLAIN_FEED_SEARCH_OPTION, 0 );
+		return is_scalar( $stored ) && 1 === (int) $stored;
 	}
 
 	/**

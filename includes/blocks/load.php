@@ -29,6 +29,9 @@ require_once __DIR__ . '/class-kit.php';
 require_once __DIR__ . '/class-glossary.php';
 \ZinnDigital\PBS\Blocks\Glossary::register();
 \ZinnDigital\PBS\Blocks\Extensions::register();
+// pbs-r30: our blocks as plain content in feeds and on search result pages, when switched on.
+require_once __DIR__ . '/class-feed-search.php';
+\ZinnDigital\PBS\Blocks\Feed_Search::register();
 
 // pbsw/code: highlight.js 11.12.0 (BSD-3-Clause, assets/vendor/highlight/LICENSE), bundled locally and
 // published through the neutral path like every front-end asset; loaded only on a page that

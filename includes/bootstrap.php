@@ -61,6 +61,7 @@ function pbsw_uninstall(): void {
 	\ZinnDigital\PBS\Assets::remove_all();
 	delete_option( \ZinnDigital\PBS\Settings::OPTION );
 	delete_option( \ZinnDigital\PBS\Settings::DROP_WRAP_OPTION );
+	delete_option( \ZinnDigital\PBS\Settings::PLAIN_FEED_SEARCH_OPTION );
 	delete_option( \ZinnDigital\PBS\Cloud\Kits::OPT_IN );
 	// Every other option this plugin writes, named one by one (wp-zip-check Z014 holds the list
 	// to the code that writes them). The ai-core host key is this plugin's own; the shared key

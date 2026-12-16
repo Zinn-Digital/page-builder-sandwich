@@ -63,6 +63,7 @@ final class Transfer {
 		$options = array(
 			\ZinnDigital\PBS\Settings::OPTION,
 			\ZinnDigital\PBS\Settings::DROP_WRAP_OPTION,
+			\ZinnDigital\PBS\Settings::PLAIN_FEED_SEARCH_OPTION,
 			\ZinnDigital\PBS\Design\Breakpoints::OPTION,
 		);
 
@@ -421,6 +422,9 @@ final class Transfer {
 		}
 		if ( \ZinnDigital\PBS\Settings::DROP_WRAP_OPTION === $name ) {
 			return \ZinnDigital\PBS\Settings::save( array( 'drop_wrap' => is_scalar( $value ) ? (string) $value : '' ) );
+		}
+		if ( \ZinnDigital\PBS\Settings::PLAIN_FEED_SEARCH_OPTION === $name ) {
+			return \ZinnDigital\PBS\Settings::save( array( 'plain_feed_search' => is_scalar( $value ) && 1 === (int) $value ) );
 		}
 		if ( \ZinnDigital\PBS\Design\Breakpoints::OPTION === $name ) {
 			$saved = \ZinnDigital\PBS\Design\Breakpoints::save( is_array( $value ) ? $value : array() );

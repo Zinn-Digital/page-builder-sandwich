@@ -55,20 +55,24 @@ final class Rest {
 					'permission_callback' => array( self::class, 'can_manage' ),
 					'args'                => array(
 						// dotorg-omit:begin
-						'prefix'    => array(
+						'prefix'            => array(
 							'type'     => 'string',
 							'required' => false,
 						),
 						// dotorg-omit:end
 						// dotorg-omit:begin
-						'mcp'       => array(
+						'mcp'               => array(
 							'type'     => 'boolean',
 							'required' => false,
 						),
 						// dotorg-omit:end
-						'drop_wrap' => array(
+						'drop_wrap'         => array(
 							'type'     => 'string',
 							'enum'     => Settings::DROP_WRAPS,
+							'required' => false,
+						),
+						'plain_feed_search' => array(
+							'type'     => 'boolean',
 							'required' => false,
 						),
 					),
@@ -116,6 +120,9 @@ final class Rest {
 		if ( null !== $request->get_param( 'drop_wrap' ) ) {
 			$input['drop_wrap'] = (string) $request->get_param( 'drop_wrap' );
 		}
+		if ( null !== $request->get_param( 'plain_feed_search' ) ) {
+			$input['plain_feed_search'] = (bool) $request->get_param( 'plain_feed_search' );
+		}
 
 		$saved = Settings::save( $input );
 		if ( is_wp_error( $saved ) ) {
@@ -140,10 +147,11 @@ final class Rest {
 		return (array) apply_filters(
 			'pbsw_settings_payload',
 			array(
-				'prefix'        => Settings::get()['prefix'],
-				'prefix_locked' => Settings::prefix_locked(),
-				'beta'          => Licensing::beta(),
-				'drop_wrap'     => Settings::drop_wrap(),
+				'prefix'            => Settings::get()['prefix'],
+				'prefix_locked'     => Settings::prefix_locked(),
+				'beta'              => Licensing::beta(),
+				'drop_wrap'         => Settings::drop_wrap(),
+				'plain_feed_search' => Settings::plain_feed_search(),
 			)
 		);
 	}
