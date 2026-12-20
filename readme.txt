@@ -7,7 +7,7 @@ Tags: page builder, website builder, blocks, landing page, ai
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 6.37.69
+Stable tag: 6.37.70
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -218,6 +218,9 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 == Changelog ==
 
+= 6.37.70 =
+* Fix: on a phone a comparison table no longer scrolls up and down inside its own box, so swiping down the page never gets stuck on it. The table shows at full height and scrolls sideways only.
+
 = 6.37.69 =
 * Fix: an older plugin on the same site that shares these AI settings keeps its AI key. While such a copy is active, the shared key stays in the format it can read.
 
@@ -244,8 +247,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 = 6.37.61 =
 * Pro: a form whose saved choices are not plain text no longer raises a PHP "Array to string conversion" warning when it renders or is sent.
-
-= 6.37.60 =
-* Dependency security update (Renovate).
 
 The full history of every release is in changelog.txt, in the plugin's folder.

@@ -202,3 +202,17 @@
 		inline-size: 50%;
 	}
 }
+
+/* On a phone the box is never a vertical scroll box: a 78svh box holding a long table caught the
+   finger, so a swipe scrolled the table instead of the page and the page "stuck" (zinndigital.com
+   compare pages, 390 px, 2026-12-20). The table runs its full height and scrolls sideways only;
+   the plan row does not stick on a phone, the feature column still does. */
+@media (max-width: 47.5em) {
+	.__PREFIX__-comparison-table {
+		overflow-y: hidden;
+	}
+
+	.__PREFIX__-comparison-table--sticky {
+		max-block-size: none;
+	}
+}
