@@ -7,7 +7,7 @@ Tags: page builder, website builder, blocks, landing page, ai
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 6.37.70
+Stable tag: 6.37.72
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -218,6 +218,12 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 == Changelog ==
 
+= 6.37.72 =
+* AI answers on OpenAI's reasoning models (gpt-5, gpt-6, o-series) no longer fail: the model's default temperature is used, and a model that refuses a temperature is retried once without it.
+
+= 6.37.71 =
+* New: when your chosen AI provider fails (an outage, an empty balance, a bad key, its rate limit or a retired model), the request moves to another AI provider you have connected, on its lowest-cost recommended model. A provider picked for one request is never changed; turn it off with the zinn_ai_core_failover filter.
+
 = 6.37.70 =
 * Fix: on a phone a comparison table no longer scrolls up and down inside its own box, so swiping down the page never gets stuck on it. The table shows at full height and scrolls sideways only.
 
@@ -241,11 +247,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 = 6.37.63 =
 * New: Settings > Feeds and search can show the plugin's blocks as plain content (text, links, images, tables) in RSS feeds and on search result pages.
-
-= 6.37.62 =
-* Dependency security update (Renovate).
-
-= 6.37.61 =
-* Pro: a form whose saved choices are not plain text no longer raises a PHP "Array to string conversion" warning when it renders or is sent.
 
 The full history of every release is in changelog.txt, in the plugin's folder.
