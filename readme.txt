@@ -7,7 +7,7 @@ Tags: page builder, website builder, blocks, landing page, ai
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 6.37.72
+Stable tag: 6.37.73
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -218,6 +218,9 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 == Changelog ==
 
+= 6.37.73 =
+* Translation template refreshed.
+
 = 6.37.72 =
 * AI answers on OpenAI's reasoning models (gpt-5, gpt-6, o-series) no longer fail: the model's default temperature is used, and a model that refuses a temperature is retried once without it.
 
@@ -244,8 +247,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 = 6.37.64 =
 * AI agents: read-settings and change-settings now describe the plain RSS feed and search results setting.
-
-= 6.37.63 =
-* New: Settings > Feeds and search can show the plugin's blocks as plain content (text, links, images, tables) in RSS feeds and on search result pages.
 
 The full history of every release is in changelog.txt, in the plugin's folder.
