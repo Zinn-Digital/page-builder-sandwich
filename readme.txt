@@ -7,7 +7,7 @@ Tags: page builder, website builder, blocks, landing page, ai
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 6.37.74
+Stable tag: 6.37.75
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -218,6 +218,10 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 == Changelog ==
 
+= 6.37.75 =
+* Security (Pro): Content from password-protected, private, draft and restricted posts is no longer shown to people who may not see it. Please update.
+* Version kept in step with Pro. No change in the free plugin.
+
 = 6.37.74 =
 * Security: the build tooling's domutils dependency is updated to 4.1.2 (GHSA-qx47-vpjg-465w).
 
@@ -244,8 +248,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 = 6.37.66 =
 * The Freemius opt-in notice now re-renders in the site's language once its translations arrive, instead of staying in English.
-
-= 6.37.65 =
-* Heading colour for section, container, row, column and widget blocks (Design settings).
 
 The full history of every release is in changelog.txt, in the plugin's folder.
