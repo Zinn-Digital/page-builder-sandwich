@@ -7,7 +7,7 @@ Tags: page builder, website builder, blocks, landing page, ai
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 6.37.75
+Stable tag: 6.37.76
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -218,6 +218,13 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 == Changelog ==
 
+= 6.37.76 =
+* Fix: Page Builder Sandwich Pro can be switched on while the free edition is active. The free edition is then switched off, and your pages and settings stay.
+* Fix: deleting one edition no longer removes the settings the other one uses.
+* Fix: deleting the plugin no longer writes an error to the PHP log.
+* Fix (Pro): the search field of the data table fits on phones.
+* Fix (Pro): the folder for files sent through forms no longer contains a PHP file, which some security scanners reported.
+
 = 6.37.75 =
 * Security (Pro): Content from password-protected, private, draft and restricted posts is no longer shown to people who may not see it. Please update.
 * Version kept in step with Pro. No change in the free plugin.
@@ -245,8 +252,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 = 6.37.67 =
 * Translations: one new editor string in every language.
-
-= 6.37.66 =
-* The Freemius opt-in notice now re-renders in the site's language once its translations arrive, instead of staying in English.
 
 The full history of every release is in changelog.txt, in the plugin's folder.

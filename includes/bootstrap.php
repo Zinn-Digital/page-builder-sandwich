@@ -54,6 +54,15 @@ pbsw_fs()->add_filter( 'show_trial', '__return_false' );
  * @return void
  */
 function pbsw_uninstall(): void {
+	// WordPress loads this plugin to run this step and then deletes its files. The background queue would
+	// still look for work at the end of the request, with a class whose file is gone by then.
+	if ( class_exists( 'ActionScheduler_QueueRunner', false ) ) {
+		remove_action( 'shutdown', array( ActionScheduler_QueueRunner::instance(), 'maybe_dispatch_async_request' ) );
+	}
+	// The other edition is still installed and shares every setting: leave them to it.
+	if ( pbsw_other_edition_installed( plugin_basename( PBSW_FILE ) ) ) {
+		return;
+	}
 	\ZinnDigital\PBS\Migrate\Batch::uninstall();
 	\ZinnDigital\PBS\Assets\Perf\Perf::uninstall();
 	// Leaves the shared AI keys alone while another plugin that uses them is still installed.
@@ -76,6 +85,7 @@ function pbsw_uninstall(): void {
 			\ZinnDigital\PBS\AdminKit\Connection::OPTION,
 			\ZinnDigital\PBS\AdminKit\Support::CONSENT,
 			\ZinnDigital\PBS\AdminKit\Crypto::KEY_OPTION,
+			'pbsw_switch_pending',
 			'pbsw_kit_wizard',
 			'pbsw_kit_language_packs',
 			'pbsw_kit_language_packs_lock',
@@ -95,29 +105,20 @@ function pbsw_uninstall(): void {
 	return;
 	// phpcs:disable Squiz.PHP.NonExecutableCode.Unreachable -- the sweep below is reached in the WordPress.org build, where this dotorg-omit block is removed.
 	// dotorg-omit:end
-	pbsw_uninstall_sweep( plugin_basename( PBSW_FILE ) );
+	pbsw_uninstall_sweep();
 }
 // phpcs:enable Squiz.PHP.NonExecutableCode.Unreachable
 
 /**
  * The WordPress.org build's full sweep (review round 6): every option starting `pbsw_` (including
  * the ones only Pro writes and this build reads, such as pbsw_tokens, pbsw_classes and
- * pbsw_safe_mode), every `_pbsw_` post meta key, and the per-user notice dismissal. Skipped while
- * another copy of the plugin (Pro) is still installed, because that copy shares the data.
+ * pbsw_safe_mode), every `_pbsw_` post meta key, and the per-user notice dismissal.
+ * Not reached while another copy of the plugin (Pro) is still installed: pbsw_uninstall() stops first.
  *
- * @param string $own_basename This plugin's basename.
  * @return void
  */
-function pbsw_uninstall_sweep( string $own_basename ): void {
+function pbsw_uninstall_sweep(): void {
 	global $wpdb;
-	if ( ! function_exists( 'get_plugins' ) ) {
-		require_once ABSPATH . 'wp-admin/includes/plugin.php';
-	}
-	foreach ( array_keys( get_plugins() ) as $basename ) {
-		if ( $basename !== $own_basename && str_starts_with( dirname( (string) $basename ), 'page-builder-sandwich' ) ) {
-			return;
-		}
-	}
 	$options = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- a one-off sweep on uninstall.
 		$wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( 'pbsw_' ) . '%' )
 	);
@@ -152,4 +153,23 @@ function pbsw_uninstall_transients(): void {
 	foreach ( (array) $names as $name ) {
 		delete_transient( substr( (string) $name, strlen( '_transient_' ) ) );
 	}
+}
+
+/**
+ * Whether another copy of the page builder (free, Pro or our own download) is installed, switched
+ * on or not. The editions share every setting, so deleting one of them must leave the settings.
+ *
+ * @param string $own_basename This copy's own basename.
+ * @return bool
+ */
+function pbsw_other_edition_installed( string $own_basename ): bool {
+	if ( ! function_exists( 'get_plugins' ) ) {
+		require_once ABSPATH . 'wp-admin/includes/plugin.php';
+	}
+	foreach ( array_keys( get_plugins() ) as $basename ) {
+		if ( $basename !== $own_basename && str_starts_with( dirname( (string) $basename ), 'page-builder-sandwich' ) ) {
+			return true;
+		}
+	}
+	return false;
 }
