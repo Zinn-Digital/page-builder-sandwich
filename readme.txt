@@ -7,7 +7,7 @@ Tags: page builder, website builder, blocks, landing page, ai
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 6.37.76
+Stable tag: 6.37.77
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -218,6 +218,9 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 == Changelog ==
 
+= 6.37.77 =
+* Updated licence screen texts.
+
 = 6.37.76 =
 * Fix: Page Builder Sandwich Pro can be switched on while the free edition is active. The free edition is then switched off, and your pages and settings stay.
 * Fix: deleting one edition no longer removes the settings the other one uses.
@@ -249,8 +252,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 = 6.37.68 =
 * Dependency security update (Renovate).
-
-= 6.37.67 =
-* Translations: one new editor string in every language.
 
 The full history of every release is in changelog.txt, in the plugin's folder.
