@@ -4,7 +4,7 @@
  * Plugin Name:       Page Builder Sandwich
  * Plugin URI:        https://zinndigital.com/wordpress-plugins/page-builder-sandwich
  * Description:       Build pages from 47 blocks, section by section, in the block editor or Sandwich Studio, with clean front-end HTML and no builder wrappers.
- * Version:           6.37.78
+ * Version:           6.37.79
  * Requires at least: 6.8
  * Requires PHP:      8.2
  * Author:            Neil Lock — CEO, Zinn Digital® Ltd
@@ -38,7 +38,7 @@ if ( function_exists( 'pbsw_fs' ) ) {
 if ( require __DIR__ . '/includes/other-edition.php' ) {
     return;
 }
-define( 'PBSW_VERSION', '6.37.78' );
+define( 'PBSW_VERSION', '6.37.79' );
 define( 'PBSW_FILE', __FILE__ );
 define( 'PBSW_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PBSW_URL', plugin_dir_url( __FILE__ ) );
