@@ -7,7 +7,7 @@ Tags: page builder, website builder, blocks, landing page, ai
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 6.37.79
+Stable tag: 6.37.80
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -218,6 +218,9 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 == Changelog ==
 
+= 6.37.80 =
+* Dependency security update (Renovate).
+
 = 6.37.79 =
 * Dependency security update (Renovate).
 
@@ -249,8 +252,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/pa
 
 = 6.37.71 =
 * New: when your chosen AI provider fails (an outage, an empty balance, a bad key, its rate limit or a retired model), the request moves to another AI provider you have connected, on its lowest-cost recommended model. A provider picked for one request is never changed; turn it off with the zinn_ai_core_failover filter.
-
-= 6.37.70 =
-* Fix: on a phone a comparison table no longer scrolls up and down inside its own box, so swiping down the page never gets stuck on it. The table shows at full height and scrolls sideways only.
 
 The full history of every release is in changelog.txt, in the plugin's folder.
